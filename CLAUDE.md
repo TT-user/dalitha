@@ -125,8 +125,14 @@ mudam o estoque da loja. O banco some quando o servidor para.
   Instagram oficial: se abrirem outro canal, atualize o aviso.
 
 ## Publicar na Vercel
-**No ar desde 09/12/2026:** a loja em **https://dalitha-loja.vercel.app** (projeto `dalitha-loja`, Root
-Directory `loja/`, publica sozinha a cada push na `main`). Falta o painel e o banco (passos 2 e 3).
+**No ar desde 09/12/2026**, os dois publicam sozinhos a cada push na `main`:
+- Loja: **https://dalitha-loja.vercel.app** (projeto `dalitha-loja`, Root Directory `loja/`).
+- Painel: **https://dalitha-painel.vercel.app** (projeto `dalitha-painel`, Root Directory `painel/`,
+  variável `PAINEL_SENHA`, o mesmo valor do `.env.local`).
+- Banco: Upstash `upstash-kv-emerald-magnet` (plano Free, região iad1, um banco só por conta), ligado aos
+  dois projetos com o prefixo `KV`. Testado em 09/12/2026: venda no painel baixa o estoque da loja na hora;
+  a venda de teste foi desfeita e o banco começou vazio.
+- Variável nova ou banco novo só valem depois de **Redeploy** do deploy de Production.
 Um repositório, **dois projetos** na Vercel:
 1. Projeto `dalitha` → Root Directory `loja/` (sem framework, sem build).
 2. Projeto `dalitha-painel` → Root Directory `painel/` + variável `PAINEL_SENHA`.
@@ -174,8 +180,6 @@ só lista a skill quando a sessão é aberta nesta pasta.
 - Antes de entregar uma mudança, teste com `npm run dev:loja` e `npm run dev:painel`.
 
 ## Pendências
-- [ ] **Painel na Vercel** (`dalitha-painel`, Root Directory `painel/`, `PAINEL_SENHA`) e o **Upstash
-      Redis** ligado aos dois projetos. Sem o banco, a loja mostra o estoque do lote e o painel não grava.
 - [ ] **Duas fotos de kit sem kit no catálogo** (`materiais/fotos-reais/a-confirmar/`): body splash
       morango + pó banana Lady Beauty + esponja Ruby Rose; bruma antioleosidade + lenço Vivai + pó banana
       vegano, com etiqueta R$ 49,99. Falta saber se são kits novos (nome, preço) ou trocas de k2, k5 ou k6.
