@@ -10,6 +10,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const pasta = process.argv[2] || 'loja';
 const porta = Number(process.argv[3] || (pasta === 'painel' ? 3001 : 3000));
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', pasta);
+// Senha e outras variáveis locais: .env.local na raiz do projeto (fora do git). Sem ele, a senha é "teste".
+const envLocal = path.resolve(RAIZ, '..', '.env.local');
+let senhaDoArquivo = false;
+if (fs.existsSync(envLocal)) {
+  for (const linha of fs.readFileSync(envLocal, 'utf8').split(/\r?\n/)) {
+    const m = /^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/.exec(linha);
+    if (m && !process.env[m[1]]) { process.env[m[1]] = m[2]; if (m[1] === 'PAINEL_SENHA') senhaDoArquivo = true; }
+  }
+}
 process.env.KV_REST_API_URL ||= 'http://127.0.0.1:8079';
 process.env.KV_REST_API_TOKEN ||= 'local';
 process.env.PAINEL_SENHA ||= 'teste';
@@ -48,4 +57,4 @@ http.createServer(async (req, res) => {
   if (!arq.startsWith(RAIZ) || !fs.existsSync(arq) || fs.statSync(arq).isDirectory()) { res.statusCode = 404; return res.end('404'); }
   res.setHeader('content-type', tipos[path.extname(arq)] || 'application/octet-stream');
   fs.createReadStream(arq).pipe(res);
-}).listen(porta, () => console.log(`${pasta}: http://localhost:${porta}` + (pasta === 'painel' ? `  (senha: ${process.env.PAINEL_SENHA})` : '')));
+}).listen(porta, () => console.log(`${pasta}: http://localhost:${porta}` + (pasta === 'painel' ? (senhaDoArquivo ? '  (senha: a do .env.local)' : `  (senha: ${process.env.PAINEL_SENHA})`) : '')));

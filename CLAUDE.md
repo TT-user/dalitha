@@ -23,9 +23,11 @@ São **duas aplicações** que usam **o mesmo banco** (Upstash Redis):
 - **Pasta:** `Desktop/Theatrum/interno/clientes/dalitha/` (desde 09/12/2026). O git da Theatrum ignora
   `interno/clientes/`, e tem de continuar assim: **o repositório da Theatrum é público e servido em
   usetheatrum.com.br**, e aqui há custos, senha e a planilha do fornecedor.
-- **Git próprio:** remoto `github.com/TT-user/dalitha`. Em 09/12/2026 ele estava **público**: nada foi
-  enviado. Só dê push depois de conferir que virou privado
-  (`https://api.github.com/repos/TT-user/dalitha` sem login tem de dar 404).
+- **Git próprio:** `github.com/TT-user/dalitha`, **público por escolha do Matheus (09/12/2026)**. Os
+  custos (`CUSTOS` no `painel/api/painel.js`), a planilha e o PDF do fornecedor ficam visíveis para quem
+  achar o repositório; isso foi aceito. **Senha, chave e token nunca entram no git:** a senha do painel
+  mora só no `.env.local` desta pasta (ignorado pelo `.gitignore`) e na variável `PAINEL_SENHA` da
+  Vercel. Ela foi tirada do histórico antes do primeiro push; se um dia vazar, troque nos dois lugares.
 - Para trabalhar na Dalitha, abra o VS Code **nesta pasta**, não na raiz da Theatrum: as regras de lá
   (push automático para `origin/main` da Theatrum, padrão de sites de cliente) não valem aqui.
 
@@ -38,7 +40,7 @@ shared/                   FONTE ÚNICA (o sync copia para loja/ e painel/)
   api/_db.js              banco (Upstash REST) e as contas de estoque
   api/foto.js             GET /api/foto?id=p26&v=… (foto de produto cadastrado no painel)
   fotos/                  fotos reais já tratadas (kits: 800x600 WebP, 4:3)
-loja/                     index.html · api/estoque.js · cópias do shared · favicon.svg · og.png
+loja/                     index.html · api/estoque.js · js/protecao.js · cópias do shared · favicon.svg · og.png
 painel/                   index.html · api/painel.js (CUSTOS aqui) · cópias do shared · favicon.svg
 scripts/dev-local.mjs     servidor local com Redis em memória (sem Vercel)
 scripts/sync-dados.mjs    copia o shared/ para loja/ e painel/
@@ -49,7 +51,7 @@ materiais/                marca, desenhos 2D, versões do claude.ai, planilha, P
 ## Rodar local (Node 20+)
 ```
 npm run dev:loja      # http://localhost:3000
-npm run dev:painel    # http://localhost:3001  (senha local: teste)
+npm run dev:painel    # http://localhost:3001  (senha: a do .env.local; sem ele, "teste")
 ```
 Rodando os dois juntos, eles dividem o mesmo banco em memória: venda, entrada ou ajuste no painel
 mudam o estoque da loja. O banco some quando o servidor para.
@@ -119,6 +121,11 @@ Depois: domínio próprio na loja e o painel em subdomínio (ex.: `painel.domini
 - HTML, CSS e JS puros, sem build. Um `index.html` por app; funções Node (ESM) em `api/`.
 - Interface em português do Brasil.
 - Tudo o que vem da API vai para a tela escapado (`esc()`) ou por `textContent`.
+- **Loja sem seleção nem cópia de texto** (pedido de 09/12/2026): `loja/js/protecao.js`, cópia do motor
+  que a Theatrum usa nos sites de cliente. Também bloqueia o botão direito, arrastar imagem e os atalhos
+  de ver código. A busca continua digitável e o "Copiar pedido" da sacolinha continua funcionando. É
+  atrito, não barreira: quem quiser vê o código pelo menu do navegador. O painel fica sem, porque é
+  ferramenta de trabalho (tem "Copiar planilha").
 - Antes de entregar uma mudança, teste com `npm run dev:loja` e `npm run dev:painel`.
 
 ## Pendências
