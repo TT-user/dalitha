@@ -1,0 +1,11 @@
+{
+  "persona": "carla-amigo-secreto",
+  "faixa": "Especial de Natal",
+  "titulo": "Kit Amigo Secreto",
+  "subtitulo": "Presente pronto, já embalado com laço",
+  "itens": ["Lápis Batom Matte", "Lip Gloss Gold Magic", "Máscara Peel Off Vitamina C"],
+  "preco": "29,90",
+  "imagem": "materiais/desenhos-2d/kits/5-kit-natalino-amigo-secreto.png",
+  "estoque": "Monte já o seu",
+  "selo": "Até R$30"
+}

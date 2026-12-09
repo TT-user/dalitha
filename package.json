@@ -6,7 +6,10 @@
   "scripts": {
     "dev:loja": "node scripts/dev-local.mjs loja 3000",
     "dev:painel": "node scripts/dev-local.mjs painel 3001",
-    "sync": "node scripts/sync-dados.mjs"
+    "sync": "node scripts/sync-dados.mjs",
+    "arte": "node .claude/skills/imagens-dalitha/scripts/render.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

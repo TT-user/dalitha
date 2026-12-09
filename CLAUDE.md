@@ -34,7 +34,8 @@ São **duas aplicações** que usam **o mesmo banco** (Upstash Redis):
 ## Estrutura
 ```
 CLAUDE.md                 este briefing
-package.json              scripts: dev:loja, dev:painel, sync
+package.json              scripts: dev:loja, dev:painel, sync, arte
+.claude/skills/imagens-dalitha/  skill de imagens: personas, padrão visual, modelos de arte e gerador de PNG
 shared/                   FONTE ÚNICA (o sync copia para loja/ e painel/)
   catalogo-dados.js       produtos, preços de venda, estoque inicial, kits, embalagens
   api/_db.js              banco (Upstash REST) e as contas de estoque
@@ -136,6 +137,21 @@ Depois: domínio próprio na loja e o painel em subdomínio (ex.: `painel.domini
   novo sem foto ganha o desenho da categoria (make: gloss, skin: sérum, corpo: splash, acessório: esponja).
 - Mobile primeiro (tela de 390 px), áreas de toque com 44 px ou mais.
 - Textos e marca completos em `materiais/textos/textos-da-marca.md`.
+
+## Imagens e artes de venda
+Toda imagem de venda ou de marca (post, story, status, card de kit, banner, prompt de IA) segue a skill
+**`imagens-dalitha`** (`.claude/skills/imagens-dalitha/SKILL.md`, incluída em 09/12/2026). O Claude Code
+só lista a skill quando a sessão é aberta nesta pasta.
+- 10 personas de compradoras em `references/personas.md` (uma persona por arte).
+- Modelos `post-oferta`, `story-oferta`, `kit-presente` → `npm run arte -- <modelo> <dados.json> [saida.png]`.
+  Neste notebook roda sem instalar nada: usa o `playwright-core` da pasta da Theatrum (o Node sobe as
+  pastas procurando `node_modules`) e o Chrome instalado. Em outra máquina:
+  `npm i -D playwright && npx playwright install chromium`, ou `CHROME_PATH`.
+- Artes prontas em `materiais/artes/` (PNG + JSON com o mesmo nome).
+- Imagem do produto: a foto tratada em `shared/fotos/` primeiro; sem ela, o desenho 2D de
+  `materiais/desenhos-2d/` (desde 09/12/2026 com fundo transparente, para assentar no fundo da arte; a
+  loja não usa esses PNG, ela desenha os produtos sozinha).
+- Preço e estoque sempre verdadeiros (catálogo e painel); produto nunca inventado por IA.
 
 ## Convenções de código
 - HTML, CSS e JS puros, sem build. Um `index.html` por app; funções Node (ESM) em `api/`.

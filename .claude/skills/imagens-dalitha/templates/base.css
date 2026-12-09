@@ -1,0 +1,23 @@
+/* Dalitha · base visual das artes (1 px aqui = 1 px no PNG final) */
+@font-face{font-family:"Baloo 2";font-weight:600;src:url(../assets/fontes/baloo-2-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(../assets/fontes/baloo-2-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;src:url(../assets/fontes/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;src:url(../assets/fontes/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;src:url(../assets/fontes/nunito-latin-800-normal.woff2) format("woff2")}
+:root{--thalyssa:#F0187A;--dila:#B0245F;--alicia:#FFC6DD;--blush:#FFF4F8;--gold:#F2B23A;--ink:#5B0B37;--sun:#FFE27A;--ok:#1D7F55;--white:#fff}
+*{box-sizing:border-box;margin:0}
+html,body{background:#fff}
+body{font-family:Nunito,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#arte{position:relative;overflow:hidden;background:#fff}
+h1,.baloo{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.5px}
+.vazio{display:none!important}
+/* brilho dourado de 4 pontas */
+.sp{position:absolute;width:var(--s,40px);height:var(--s,40px);background:var(--c,var(--gold));
+ -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M5 0Q5 5 10 5Q5 5 5 10Q5 5 0 5Q5 5 5 0Z"/></svg>') center/contain no-repeat;
+ mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M5 0Q5 5 10 5Q5 5 5 10Q5 5 0 5Q5 5 5 0Z"/></svg>') center/contain no-repeat}
+.logo{height:64px;width:auto;display:block}
+.selo{position:absolute;display:grid;place-items:center;text-align:center;border-radius:50%;background:var(--gold);color:#4A2A00;font-family:"Baloo 2";font-weight:800;line-height:.95;box-shadow:0 10px 0 rgba(91,11,55,.08)}
+.cta{display:inline-flex;align-items:center;gap:18px;background:var(--thalyssa);color:#fff;font-family:"Baloo 2";font-weight:800;border-radius:999px;white-space:nowrap}
+.cta svg{flex:none}
+.rodape{color:var(--dila);font-weight:800}
+.estoque{display:inline-block;background:var(--sun);color:#4A2A00;font-weight:800;border-radius:999px}

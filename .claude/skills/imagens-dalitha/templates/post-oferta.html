@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Dalitha · post de oferta (1080×1350)</title>
+<link rel="stylesheet" href="base.css">
+<style>
+#arte{width:1080px;height:1350px;padding:56px 64px 0}
+.top{display:flex;align-items:center;justify-content:space-between;height:80px}
+.handle{font-weight:800;font-size:30px;color:var(--dila)}
+.foto{position:relative;margin:26px auto 0;width:952px;height:640px;border-radius:56px;background:var(--blush);box-shadow:inset 0 0 0 4px var(--alicia);display:grid;place-items:center}
+.foto::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:var(--alicia);opacity:.65}
+.foto img{position:relative;max-width:600px;max-height:580px;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(91,11,55,.16))}
+.selo{top:132px;right:40px;width:210px;height:210px;font-size:62px;transform:rotate(-10deg);z-index:2}
+h1{text-align:center;font-size:84px;margin-top:34px;padding:0 20px}
+.sub{text-align:center;font-size:36px;font-weight:700;color:var(--dila);margin-top:10px}
+.preco{display:flex;align-items:baseline;justify-content:center;gap:18px;margin-top:6px}
+#de{font-size:34px;color:#9a6a80;text-decoration:line-through;font-weight:700}
+#por{font-size:34px;font-weight:800;color:var(--dila)}
+#preco{font-family:"Baloo 2";font-weight:800;font-size:132px;color:var(--thalyssa);line-height:1}
+.ln{text-align:center}.estoque{font-size:30px;padding:8px 26px;margin-top:2px}
+.band{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--thalyssa);display:flex;align-items:center;justify-content:space-between;padding:0 64px;color:#fff}
+.band .cta{font-size:50px;background:none;padding:0}
+#rodape{color:#fff;font-size:24px;font-weight:800;text-align:right;max-width:330px;line-height:1.25;opacity:.95}
+</style></head><body>
+<main id="arte">
+  <div class="top"><img class="logo" src="../assets/logo.svg" alt=""><span class="handle" id="handle"></span></div>
+  <span class="selo" id="selo"></span>
+  <section class="foto">
+    <i class="sp" style="--s:58px;left:70px;top:70px"></i><i class="sp" style="--s:34px;left:150px;top:180px;--c:#F0187A"></i>
+    <i class="sp" style="--s:46px;right:90px;bottom:80px"></i><i class="sp" style="--s:30px;right:180px;bottom:170px;--c:#fff"></i>
+    <img id="img" alt="">
+  </section>
+  <h1 id="titulo"></h1>
+  <p class="sub" id="subtitulo"></p>
+  <div class="preco"><span id="de"></span><span id="por">por</span><b id="preco"></b></div>
+  <div class="ln"><span class="estoque" id="estoque"></span></div>
+  <div class="band"><span class="cta"><svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg><span id="ctaTxt"></span></span><span id="rodape"></span></div>
+</main>
+<script src="arte.js"></script>
+</body></html>
