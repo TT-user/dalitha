@@ -1,5 +1,7 @@
 # 06 · Novo lote de mercadoria e ajustes de estoque
 
+> **Feito em 09/12/2026** (aba Entradas do painel; regras no `CLAUDE.md`). Fica aqui como registro.
+
 Leia o CLAUDE.md. Hoje o estoque inicial é fixo (lote de 07/12/2026) e o painel só registra vendas.
 
 Quero no painel:

@@ -14,13 +14,15 @@ process.env.KV_REST_API_URL ||= 'http://127.0.0.1:8079';
 process.env.KV_REST_API_TOKEN ||= 'local';
 process.env.PAINEL_SENHA ||= 'teste';
 
-// Redis de mentira (só HSET, HGETALL e HDEL, que é o que a API usa)
+// Redis de mentira (só HSET, HSETNX, HGET, HGETALL e HDEL, que é o que a API usa)
 const hashes = {};
 const redis = http.createServer((req, res) => {
   let b = ''; req.on('data', (c) => (b += c));
   req.on('end', () => {
     const [cmd, key, ...a] = JSON.parse(b || '[]'); hashes[key] ??= {}; const h = hashes[key]; let result = null;
     if (cmd === 'HSET') { for (let i = 0; i < a.length; i += 2) h[a[i]] = a[i + 1]; result = 1; }
+    else if (cmd === 'HSETNX') { result = a[0] in h ? 0 : ((h[a[0]] = a[1]), 1); }
+    else if (cmd === 'HGET') result = h[a[0]] ?? null;
     else if (cmd === 'HGETALL') result = Object.entries(h).flat();
     else if (cmd === 'HDEL') result = a.filter((k) => delete h[k]).length;
     res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ result }));
@@ -29,7 +31,7 @@ const redis = http.createServer((req, res) => {
 redis.on('error', () => {}); // porta ocupada = o outro servidor já subiu o banco
 redis.listen(8079);
 
-const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
+const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.json': 'application/json' };
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://local');
   if (u.pathname.startsWith('/api/')) {

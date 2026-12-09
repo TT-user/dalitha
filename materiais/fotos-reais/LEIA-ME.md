@@ -16,3 +16,8 @@ Se tiver mais de uma foto do mesmo item: `p03-2.jpg`, `p03-3.jpg`.
 - Mínimo 1000 px no lado menor. JPG ou WebP.
 
 Depois é só usar o prompt `prompts/02-fotos-reais.md` no Claude Code.
+
+## Situação em 09/12/2026
+- `k3.jpg`, `k4.jpg` e `k7.jpg`: conferidas com o catálogo e já na loja (`shared/fotos/`).
+- `a-confirmar/`: três kits fotografados que não batem com nenhum kit do catálogo. Ficam aqui até
+  decidir se são kits novos ou trocas (ver Pendências no `CLAUDE.md`).
