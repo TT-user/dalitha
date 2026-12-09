@@ -19,7 +19,9 @@ const CUSTOS = {
     p10: 4.42, p11: 6.53, p12: 6.53, p13: 8.15, p14: 10.14, p15: 10.14, p16: 10.86, p17: 8.53,
     p18: 7.04, p19: 7.04, p20: 8.76, p21: 8.76, p22: 8.76, p23: 8.76, p24: 6.21, p25: 6.15,
   },
-  emb: { eco: 1.5, kraft: 2.5, vip: 3.5 }, // embalagens dos kits
+  // embalagens dos kits. pvc (sacola transparente com alça e laço, a das fotos de 08/12) é ESTIMATIVA
+  // igual à kraft: troque pelo custo real quando souber.
+  emb: { eco: 1.5, kraft: 2.5, vip: 3.5, pvc: 2.5 },
   invest: 2036.95, // investimento total do lote de 07/12 (produtos + frete); as entradas somam em cima
 };
 

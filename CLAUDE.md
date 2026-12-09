@@ -5,7 +5,7 @@ São **duas aplicações** que usam **o mesmo banco** (Upstash Redis):
 
 | App | Pasta | Quem usa | O que faz |
 |---|---|---|---|
-| **Loja** (catálogo) | `loja/` | clientes | vitrine dos produtos (os 25 do lote e os cadastrados no painel) e dos 7 kits, busca, categorias, sacolinha que monta o pedido no WhatsApp, história da marca, rodapé com QR codes. Mostra o estoque ao vivo (`GET /api/estoque`). |
+| **Loja** (catálogo) | `loja/` | clientes | vitrine dos produtos (os 25 do lote e os cadastrados no painel) e dos 8 kits, busca, categorias, sacolinha que monta o pedido no WhatsApp, história da marca, rodapé com QR codes. Mostra o estoque ao vivo (`GET /api/estoque`). |
 | **Painel** (controle) | `painel/` | Matheus + irmã, com senha | resumo, planilha ao vivo (custo × venda × estoque), produtos, kits por sacola, dar baixa, desfazer venda, exportar CSV e, na aba **Entradas**, entrada de mercadoria, ajuste (perda, brinde, contagem errada) e cadastro de produto novo com foto (`/api/painel`). |
 
 **Estoque atual = inicial + entradas − vendas ± ajustes.** A conta é a mesma na loja e no painel
@@ -55,7 +55,7 @@ Rodando os dois juntos, eles dividem o mesmo banco em memória: venda, entrada o
 mudam o estoque da loja. O banco some quando o servidor para.
 
 ## Regras de negócio
-- **Dados**: edite só o `shared/` e rode `npm run sync`. Ids `p1`…`p25` e `k1`…`k7` não podem mudar (as
+- **Dados**: edite só o `shared/` e rode `npm run sync`. Ids `p1`…`p25` e `k1`…`k8` não podem mudar (as
   vendas referenciam esses ids). Produto cadastrado no painel ganha o próximo número (`p26`, `p27`…),
   dado pelo servidor com `HSETNX`; produto nunca é apagado, só sai da loja ("Mostrar na loja"), então
   número nenhum se repete.
@@ -68,8 +68,15 @@ mudam o estoque da loja. O banco some quando o servidor para.
   ordem de tempo). Cada venda guarda o custo do momento. Nunca mandar custo para a loja nem para o
   navegador de clientes (`publico()` em `_db.js` é o que a loja vê de um produto novo).
 - **Investimento**: lote de 07/12 (R$ 2.036,95) + todas as entradas (quantidade × custo).
-- **Kits**: o custo inclui a embalagem (celofane R$ 1,50 · kraft R$ 2,50 · caixa VIP R$ 3,50). Nos kits
-  com opção (pó, body splash, sérum, bruma), a escolha define qual produto sai do estoque.
+- **Kits**: o custo inclui a embalagem (celofane R$ 1,50 · kraft R$ 2,50 · caixa VIP R$ 3,50 · sacola
+  transparente com alça e laço, `pvc`, **R$ 2,50 estimado**, falta o custo real). Nos kits com opção
+  (pó, body splash, sérum, bruma), a escolha define qual produto sai do estoque. Os sete primeiros e os
+  preços deles vêm da página 2 do PDF do fornecedor, que tem também o guia de embalagens.
+- **k8 Kit Natalino Trio Perfumado** (09/12/2026, criação da loja, foto de 08/12): body splash rosa
+  mosqueta (p23), flor de cerejeira (p20; o frasco diz "Coleção Paixão") e morango (p22), sacola
+  transparente, **R$ 59,90**. Conta do preço: custo 3 × R$ 8,76 + R$ 2,50 = R$ 28,78, lucro R$ 31,12
+  (52%). As três avulsas saem R$ 60 e dão R$ 33,72 de lucro; a R$ 54,90 o kit daria R$ 7,60 a menos que
+  vender os frascos separados, e body splash é pouco (8 de cada, e o k6 também usa).
 - **Venda** (valor no hash): `{desc, tipo:'p'|'k', ref, q, itens:{p1:2,...}, valor, custo, pg, t}`. O
   servidor recalcula valor e custo e recusa com 409 se faltar estoque.
 - **Movimento**: entrada `{tipo:'entrada', ref, q, custo, obs, desc, t}`; ajuste
@@ -85,9 +92,9 @@ mudam o estoque da loja. O banco some quando o servidor para.
 ## Fotos reais
 - Originais em `materiais/fotos-reais/` (`p01.jpg`…, `k1.jpg`…, ver o `LEIA-ME.md` de lá); a versão
   tratada vai para `shared/fotos/` e entra no catálogo pelo campo `foto` (ex.: `foto:'fotos/k3.webp'`).
-- Kits com foto desde 09/12/2026: **k3, k4 e k7** (fotos de 08/12, recortadas em 4:3 pegando laço e
+- Kits com foto desde 09/12/2026: **k3, k4, k7 e k8** (fotos de 08/12, recortadas em 4:3 pegando laço e
   produtos). Os outros continuam desenhados.
-- Em `materiais/fotos-reais/a-confirmar/` estão três fotos de kits que **não batem com nenhum kit do
+- Em `materiais/fotos-reais/a-confirmar/` estão duas fotos de kits que **não batem com nenhum kit do
   catálogo** (ver Pendências).
 
 ## Publicar na Vercel
@@ -116,13 +123,12 @@ Depois: domínio próprio na loja e o painel em subdomínio (ex.: `painel.domini
 
 ## Pendências
 - [ ] **Repositório `TT-user/dalitha` privado** e o primeiro push (os commits estão só no notebook).
-- [ ] **Três fotos de kit sem kit no catálogo** (`materiais/fotos-reais/a-confirmar/`): body splash
-      morango + pó banana Lady Beauty + esponja Ruby Rose; três body splash (rosa mosqueta, "Coleção
-      Paixão", morango); bruma antioleosidade + lenço Vivai + pó banana vegano, com etiqueta R$ 49,99.
-      Falta saber se são kits novos (nome, preço, embalagem) ou trocas de k2, k5 ou k6.
+- [ ] **Duas fotos de kit sem kit no catálogo** (`materiais/fotos-reais/a-confirmar/`): body splash
+      morango + pó banana Lady Beauty + esponja Ruby Rose; bruma antioleosidade + lenço Vivai + pó banana
+      vegano, com etiqueta R$ 49,99. Falta saber se são kits novos (nome, preço) ou trocas de k2, k5 ou k6.
 - [ ] **Embalagem dos kits:** todas as fotos mostram sacola transparente com alça, laço vermelho e papel
-      de Natal; o catálogo diz celofane, kraft, caixa VIP ou sem embalagem, e o custo do kit soma a
-      embalagem. Confirmar a embalagem real e o custo dela.
+      de Natal; o catálogo ainda diz celofane, kraft, caixa VIP ou sem embalagem nos k1 a k7. Confirmar a
+      embalagem real de cada um e o custo da sacola transparente (hoje R$ 2,50 estimado no `pvc`).
 - [ ] Fotos de k1, k2, k5 e k6 e dos 25 produtos.
 - [ ] Número do WhatsApp da loja, @ do Instagram, @ do TikTok e link do grupo → constantes no topo do script de `loja/index.html` (`WHATS`, `INSTAGRAM`, `TIKTOK`, `GRUPO_WHATS`). Os QR codes do rodapé aparecem sozinhos quando preenchidos.
 - [ ] `og:image` com URL absoluta depois do domínio (prévia do link no WhatsApp).

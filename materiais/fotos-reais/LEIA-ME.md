@@ -19,5 +19,6 @@ Depois é só usar o prompt `prompts/02-fotos-reais.md` no Claude Code.
 
 ## Situação em 09/12/2026
 - `k3.jpg`, `k4.jpg` e `k7.jpg`: conferidas com o catálogo e já na loja (`shared/fotos/`).
-- `a-confirmar/`: três kits fotografados que não batem com nenhum kit do catálogo. Ficam aqui até
+- `k8.jpg`: o trio de body splash, que virou o k8 (Kit Natalino Trio Perfumado).
+- `a-confirmar/`: dois kits fotografados que não batem com nenhum kit do catálogo. Ficam aqui até
   decidir se são kits novos ou trocas (ver Pendências no `CLAUDE.md`).
