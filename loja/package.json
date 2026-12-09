@@ -1,0 +1,6 @@
+{
+  "name": "dalitha-loja",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}

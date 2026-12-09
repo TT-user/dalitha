@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dalitha · make &amp; beleza</title>
+<meta name="claude:search" content="Dalitha: catálogo virtual rosa de maquiagem, skincare e body splash no estilo loja de achadinhos, com produtos desenhados em 2D, busca por número ou nome, filtros por categoria, kits de presente de Natal e uma sacolinha que monta o pedido para o WhatsApp. As quantidades disponíveis aparecem nos cards, e o fim da página traz a história da marca e um rodapé com QR codes do catálogo e das redes sociais.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Dalitha: achadinhos de make, skincare e body splash a partir de R$ 10, com kits de Natal prontos. Monte a sacolinha e peça pelo WhatsApp.">
+<meta name="theme-color" content="#f0187a">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dalitha · make & beleza">
+<meta property="og:description" content="Achadinhos de beleza a partir de R$ 10. Monte a sacolinha e peça pelo WhatsApp.">
+<meta property="og:image" content="/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: doce e animada, modo "princesinha" — fala como amiga que indica achadinho
+   IDEA: a penteadeira de uma loja de make: cada produto desenhado em 2D numa prateleira rosa
+   PICTURE: cena 2D com body splash, sérum, gloss e pó banana sobre a prateleira, coroa e brilhos
+   COLOUR and TYPE: rosa-chiclete dominante, framboesa como tinta, dourado de acento; Baloo 2 + Nunito
+   LAYOUT: barra fixa, vitrine 2→4 colunas, faixa de kits, painel da equipe em abas no #controle */
+:root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--blush:#fff4f8;--ink:#5b0b37;--soft:#96426d;--pink:#f0187a;--pink2:#ffc6dd;--line:#ffc6dd;--gold:#f2b23a;--dila:#b0245f;--ok:#1d7f55;--warn:#c2410c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:800}
+p{margin:0}.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}:focus-visible{outline:3px solid var(--pink);outline-offset:2px}html{scroll-padding-top:80px;scroll-behavior:smooth}
+.pill{min-height:44px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:800;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.pill.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.pill:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:13px;color:var(--soft)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding:8px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(17px,4.6vw,21px);line-height:.95;white-space:nowrap}.pill svg{flex:none}
+.logo small{display:block;font-size:13px;color:var(--dila);font-weight:800;font-family:Nunito,sans-serif;margin-top:2px}
+.logo .sym{width:38px;height:41px;flex:none}.logo .wm{display:block;height:24px;width:auto}
+.tb{margin-left:auto;display:flex;gap:8px}
+.count{background:#fff;color:#f0187a;border-radius:999px;min-width:22px;height:22px;font-size:13px;display:inline-grid;place-items:center;padding:0 6px}
+@media(max-width:420px){.tb .lbl{display:none}.tb .pill{padding:0 12px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#" aria-label="Dalitha, make e beleza, início">
+    <svg class="sym" viewBox="0 -18 100 108" aria-hidden="true"><path d="M35 6 39-9 45.5-1 50-14 54.5-1 61-9 65 6Z" fill="#F2B23A"/><circle cx="39" cy="-9" r="2.6" fill="#fff" stroke="#E0A020" stroke-width="1.2"/><circle cx="50" cy="-14" r="3" fill="#fff" stroke="#E0A020" stroke-width="1.2"/><circle cx="61" cy="-9" r="2.6" fill="#fff" stroke="#E0A020" stroke-width="1.2"/><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 21C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#B0245F"/><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 21C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#F0187A" transform="translate(50 47) scale(.68) translate(-50 -47)"/><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 21C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#FFC6DD" transform="translate(50 50) scale(.38) translate(-50 -50)"/><path d="M20 22c3-6 9-8 14-6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg>
+    <span><svg class="wm" viewBox="21 -760 3159 790" aria-hidden="true"><g fill="currentColor"><path d="M362 -490V-652Q373 -655 393.5 -658.0Q414 -661 438 -661Q488 -661 510.0 -644.5Q532 -628 532 -581V-107Q532 -82 521.5 -64.0Q511 -46 488 -32Q459 -13 413.0 1.5Q367 16 308 16Q221 16 159.0 -13.0Q97 -42 64.0 -99.5Q31 -157 31 -241Q31 -329 65.0 -386.5Q99 -444 157.5 -472.5Q216 -501 288 -501Q323 -501 349 -494Q356 -492 362 -490ZM363 -131V-357Q361 -358 359 -359Q338 -368 312 -368Q278 -368 253.5 -354.0Q229 -340 216.0 -312.0Q203 -284 203 -241Q203 -178 230.5 -148.0Q258 -118 307 -118Q325 -118 340.0 -122.5Q355 -127 363 -131Z M846 -108Q863 -108 883.5 -111.5Q904 -115 914 -121V-201L842 -195Q814 -193 796.0 -183.0Q778 -173 778 -153Q778 -133 793.5 -120.5Q809 -108 846 -108ZM838 -501Q947 -501 1012.5 -456.5Q1078 -412 1078 -318V-94Q1078 -68 1063.5 -51.5Q1049 -35 1029 -23Q997 -4 951.0 6.0Q905 16 846 16Q741 16 677.5 -24.5Q614 -65 614 -147Q614 -216 655.5 -253.0Q697 -290 782 -299L913 -313V-320Q913 -349 887.5 -361.5Q862 -374 814 -374Q777 -374 740.5 -366.0Q704 -358 675 -346Q662 -355 653.0 -373.5Q644 -392 644 -412Q644 -460 695 -480Q724 -491 763.5 -496.0Q803 -501 838 -501Z M1187 -264V-652Q1198 -655 1218.5 -658.0Q1239 -661 1263 -661Q1313 -661 1335.0 -644.5Q1357 -628 1357 -581V-1Q1346 2 1325.5 5.0Q1305 8 1281 8Q1232 8 1209.5 -9.0Q1187 -26 1187 -72Z M1470 -257V-484Q1481 -487 1501.5 -490.0Q1522 -493 1546 -493Q1596 -493 1618.0 -476.5Q1640 -460 1640 -413V-1Q1629 2 1608.5 5.0Q1588 8 1564 8Q1515 8 1492.5 -9.0Q1470 -26 1470 -72Z M1750 -264V-599Q1761 -602 1781.5 -605.5Q1802 -609 1825 -609Q1874 -609 1896.0 -592.0Q1918 -575 1918 -529V-475H2049Q2055 -465 2060.5 -448.0Q2066 -431 2066 -411Q2066 -376 2050.5 -360.5Q2035 -345 2009 -345H1918V-167Q1918 -142 1934.5 -130.5Q1951 -119 1981 -119Q1996 -119 2012.0 -121.5Q2028 -124 2040 -128Q2049 -118 2055.5 -104.0Q2062 -90 2062 -71Q2062 -34 2033.5 -9.5Q2005 15 1933 15Q1845 15 1797.5 -25.0Q1750 -65 1750 -155Z M2147 -264V-652Q2158 -655 2178.5 -658.0Q2199 -661 2223 -661Q2273 -661 2295.0 -644.5Q2317 -628 2317 -581V-482Q2330 -487 2346 -492Q2378 -501 2416 -501Q2514 -501 2569.5 -451.5Q2625 -402 2625 -304V-1Q2614 2 2593.5 5.0Q2573 8 2549 8Q2500 8 2477.5 -9.0Q2455 -26 2455 -72V-294Q2455 -335 2434.5 -351.5Q2414 -368 2384.0 -368.0Q2354 -368 2331 -357Q2324 -354 2317 -350V-1Q2306 2 2285.5 5.0Q2265 8 2241 8Q2192 8 2169.5 -9.0Q2147 -26 2147 -72Z M2938 -108Q2955 -108 2975.5 -111.5Q2996 -115 3006 -121V-201L2934 -195Q2906 -193 2888.0 -183.0Q2870 -173 2870 -153Q2870 -133 2885.5 -120.5Q2901 -108 2938 -108ZM2930 -501Q3039 -501 3104.5 -456.5Q3170 -412 3170 -318V-94Q3170 -68 3155.5 -51.5Q3141 -35 3121 -23Q3089 -4 3043.0 6.0Q2997 16 2938 16Q2833 16 2769.5 -24.5Q2706 -65 2706 -147Q2706 -216 2747.5 -253.0Q2789 -290 2874 -299L3005 -313V-320Q3005 -349 2979.5 -361.5Q2954 -374 2906 -374Q2869 -374 2832.5 -366.0Q2796 -358 2767 -346Q2754 -355 2745.0 -373.5Q2736 -392 2736 -412Q2736 -460 2787 -480Q2816 -491 2855.5 -496.0Q2895 -501 2930 -501Z"/></g><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 21C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#F0187A" transform="translate(1425.0 -768.8) scale(2.6)"/></svg><small>make &amp; beleza</small></span>
+  </a>
+  <div class="tb">
+    <button class="pill" id="openCart" type="button" aria-label="Abrir sacolinha"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" fill="none" stroke="#fff" stroke-width="2"/></svg><span class="lbl">Sacolinha</span><span class="count" id="cartN">0</span></button>
+  </div>
+</div></header>
+
+<main id="cat">
+<style>
+.hero{background:var(--bg);border-bottom:2px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"t s" "f s";gap:8px 32px;align-items:center}
+.hero .tx{grid-area:t;align-self:end}.hero .sc{grid-area:s}.hero .fi{grid-area:f;align-self:start}
+.hero h1{font-size:clamp(34px,5.4vw,52px)}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero .tx p{margin-top:12px;font-size:17px;max-width:34em}
+.sc svg{width:100%;height:auto;display:block}
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:4px 4px 4px 16px;box-shadow:0 0 0 2px var(--line);margin-top:6px}
+.srch input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);min-height:46px;outline:0}
+.srch:focus-within{box-shadow:0 0 0 3px var(--pink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.rail{position:relative;margin-top:8px;background:#ffe27a;border-radius:999px;box-shadow:inset 0 0 0 2px #f2c230}
+.rail>.chips,.rail>.tabs{padding:6px 48px 6px 6px;margin:0;background:none;box-shadow:none;border-radius:999px;scroll-snap-type:x proximity}
+.rail::after{content:"";position:absolute;right:0;top:0;bottom:0;width:64px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,rgba(255,226,122,0),#ffe27a 55%);pointer-events:none;transition:opacity .2s}
+.rail .hint{position:absolute;right:9px;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--pink);display:grid;place-items:center;font-weight:800;font-size:20px;line-height:1;pointer-events:none;z-index:1;box-shadow:0 2px 6px rgba(91,11,55,.15);animation:nudge 1.4s ease-in-out infinite;transition:opacity .2s}
+.rail.end::after,.rail.end .hint{opacity:0}
+@keyframes nudge{50%{transform:translateX(4px)}}
+.rail .chip{box-shadow:none;background:#fff;scroll-snap-align:start}
+.rail .chip[aria-pressed=true]{background:var(--pink);color:#fff}
+.rlab{display:block;font-size:13px;font-weight:800;color:var(--soft);margin-top:14px}
+.chip{flex:none;min-height:44px;border-radius:999px;border:0;padding:0 16px;font-weight:800;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+.chip[aria-pressed=true]{background:var(--pink);color:#fff;box-shadow:none}
+.stamp{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--soft)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;grid-template-areas:"t" "s" "f"}.sc{max-width:460px;margin:0 auto;width:100%}}
+</style>
+<section class="band hero"><div class="wrap">
+  <div class="tx">
+    <h1>Achadinhos de beleza <em>a partir de R$ 10</em></h1>
+    <p>Make, skincare e body splash com estoque de verdade. Escolhe, monta a sacolinha e manda o pedido no WhatsApp.</p>
+  </div>
+  <div class="sc" id="scene"></div>
+  <div class="fi">
+    <label class="srch"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Número ou nome (ex.: 3, gloss)" aria-label="Buscar produto pelo número ou nome" autocomplete="off"></label>
+    <span class="rlab">Categorias · arraste para o lado</span>
+    <div class="rail"><div class="chips" id="chips" role="group" aria-label="Categorias"></div><span class="hint" aria-hidden="true">›</span></div>
+    <span class="stamp" id="stamp"></span>
+  </div>
+</div></section>
+
+<style>
+.vit h2{font-size:clamp(28px,4vw,40px)}.vit .hd{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.pc{position:relative;text-align:left;border:0;background:var(--card);border-radius:22px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:2px;box-shadow:0 0 0 2px var(--line);transition:transform .15s}
+.pc:hover{transform:translateY(-3px)}
+.pc .art{display:block;aspect-ratio:1;border-radius:16px;background:var(--blush);margin-bottom:6px}
+.pc .art svg{width:100%;height:100%;display:block}
+.num{position:absolute;top:16px;left:16px;font-weight:800;font-size:13px;background:var(--pink);color:#fff;border-radius:999px;padding:1px 9px}
+.r10{position:absolute;top:16px;right:16px;font-weight:800;font-size:13px;background:var(--gold);color:#4a2a00;border-radius:999px;padding:1px 9px}
+.pc .nm{font-weight:800;line-height:1.25;min-height:2.5em;text-wrap:balance}.pc .br{font-size:13px;color:var(--soft);line-height:1.3}
+.pc .pr{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;color:var(--pink);margin-top:auto;padding-top:6px;white-space:nowrap}
+.st{font-size:13px;font-weight:700;color:var(--ok)}.st.low{color:var(--warn)}.st.out{color:var(--soft);text-decoration:line-through}
+.empty{padding:28px;text-align:center;border-radius:22px;background:var(--card);box-shadow:0 0 0 2px var(--line)}
+</style>
+<section class="band vit" id="vitrine"><div class="wrap">
+  <div class="hd"><h2 id="vtit">Vitrine</h2><span class="small" id="vcount"></span></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.kits{background:var(--blush);border-block:2px solid var(--line)}
+.kits h2{font-size:clamp(28px,4vw,40px)}.kits .sub{margin:8px 0 18px;max-width:38em;opacity:.85}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.kc{display:flex;flex-direction:column;text-align:left;border:0;background:#fff;color:var(--ink);border-radius:24px;padding:12px;gap:6px;box-shadow:0 0 0 2px var(--line);transition:transform .15s}.kc:hover{transform:translateY(-3px)}
+.kc .ka{display:block;border-radius:18px;background:var(--blush);overflow:hidden}.kc .ka svg{display:block;width:100%;height:auto}
+.kc .kn{display:block;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;line-height:1.05;margin-top:4px}.kc .kl{display:block;font-size:15px;opacity:.9}.kc .kl span{display:block}.kc .kl span::before{content:"♥ ";color:#ff8fc0}
+.kc .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.kc .pr{font-family:"Baloo 2",sans-serif;font-size:26px;font-weight:800;color:var(--pink);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:1px 10px;background:#ffd166;color:#4a2a00;width:max-content}
+.tag.nt{background:#ff5ea4;color:#fff}
+.kc .av{font-size:13px;font-weight:700;color:var(--ok)}
+</style>
+<section class="band kits" id="kits"><div class="wrap">
+  <h2>Kits prontos pra presentear</h2>
+  <p class="sub">Combinações que já saem montadas e embaladas. Nos kits com opção, você escolhe a fragrância ou o sérum na hora.</p>
+  <div class="kg" id="kgrid"></div>
+  <p class="small" style="margin-top:14px">Fotos ilustrativas: as fotos reais dos kits entram aqui em breve.</p>
+</div></section>
+
+<style>
+.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.steps li{list-style:none;background:var(--card);border-radius:22px;padding:18px;box-shadow:0 0 0 2px var(--line)}
+.steps b{display:block;font-family:"Baloo 2",sans-serif;font-size:21px;margin-bottom:4px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;margin-bottom:8px}
+.faq{margin-top:22px;display:grid;gap:8px}
+.faq details{background:var(--card);border-radius:18px;padding:4px 16px;box-shadow:0 0 0 2px var(--line)}
+.faq summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.faq details p{padding-bottom:12px}
+</style>
+<section class="band how" id="como-comprar"><div class="wrap">
+  <h2>Como comprar</h2>
+  <ol class="steps" style="padding:0;margin:0">
+    <li><b>Monte a sacolinha</b>Toque no produto ou no kit, escolha a quantidade e coloque na sacolinha.</li>
+    <li><b>Mande no WhatsApp</b>A sacolinha já escreve a mensagem com tudo o que você escolheu e o total.</li>
+    <li><b>Pague e receba</b>Pix à vista, ou cartão em até 3x sem juros nos pedidos acima de R$ 60. A entrega ou retirada a gente combina na conversa.</li>
+  </ol>
+  <div class="faq">
+    <details><summary>As quantidades são reais?</summary><p>Sim. Os números mostram o que temos em mãos e caem a cada venda. Antes de fechar, a gente confirma tudo com você no WhatsApp.</p></details>
+    <details><summary>Posso escolher a cor ou a fragrância?</summary><p>Nos kits com opção você escolhe direto na sacolinha. Nos batons e glosses, pergunte as cores disponíveis na conversa.</p></details>
+    <details><summary>Os kits já vêm embalados?</summary><p>Sim: saquinho com laço, sacola kraft ou caixa com visor, dependendo do kit. Está escrito em cada um.</p></details>
+  </div>
+</div></section>
+<style>
+.story{background:#fff;border-top:2px solid var(--line)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
+.story .pic{position:relative;background:var(--blush);border-radius:36px;aspect-ratio:1/1;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line)}
+.story .pic>svg{width:62%;height:auto;display:block;animation:beat 3.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.story .tagv{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:#fff;color:var(--pink);font-weight:800;border-radius:999px;padding:6px 16px;box-shadow:0 0 0 2px var(--line);white-space:nowrap}
+.story .pic i{position:absolute;color:var(--gold);font-style:normal;font-size:26px}
+.story h2{font-size:clamp(30px,4.4vw,46px)}
+.story .lead{font-size:19px;font-weight:800;color:var(--pink);margin-top:14px;max-width:34em}
+.story .tx p{font-size:17px;margin-top:12px;max-width:38em}
+.story .tx p.you{font-weight:800;font-size:18px}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.vals div{background:var(--blush);border-radius:20px;padding:14px;box-shadow:inset 0 0 0 2px var(--line)}
+.vals b{display:block;font-family:"Baloo 2",sans-serif;font-size:18px;line-height:1.1;color:var(--dila)}.vals span{font-size:14px;line-height:1.4;display:block;margin-top:4px}
+.story .acts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sig{display:flex;align-items:center;gap:8px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;color:var(--dila);margin-top:18px}.sig svg{width:26px;height:28px}
+@media(max-width:760px){.story .wrap{grid-template-columns:1fr}.story .pic{max-width:340px;width:100%;margin:0 auto}.vals{grid-template-columns:1fr}}
+</style>
+<section class="band story" id="nossa-historia"><div class="wrap">
+  <div class="pic" aria-hidden="true">
+    <i style="top:12%;left:14%">✦</i><i style="top:20%;right:14%;font-size:18px">✦</i><i style="bottom:24%;right:12%;font-size:20px">✦</i>
+    <svg viewBox="0 -18 100 108" id="storySym"></svg>
+    <span class="tagv">feito com amor</span>
+  </div>
+  <div class="tx">
+    <h2>Você é única. E merece se sentir assim todos os dias.</h2>
+    <p class="lead">Entre o trabalho, a casa e os sonhos de todo mundo, quantas vezes você se deixou por último?</p>
+    <p>A Dalitha nasceu para te lembrar do contrário. Ela vem do amor entre três gerações de mulheres da mesma família: a avó que ensinou a se cuidar, a mãe que cuida de tudo e a pequena que está começando a descobrir o mundo. Delas veio a certeza que a gente quer passar adiante: <b>se cuidar não é vaidade, é amor-próprio.</b></p>
+    <p>Por isso cada achadinho aqui é escolhido com carinho e com preço que cabe no bolso, porque se cuidar não pode ser luxo de poucas. Um batom que levanta o astral. Um sérum que vira o seu momento do dia. Um perfume que fica na lembrança de quem passa.</p>
+    <p class="you">Aqui você não é só mais uma cliente. Você é o motivo de tudo isso existir.</p>
+    <div class="vals">
+      <div><b>Escolhido com carinho</b><span>Cada kit é montado e embalado à mão, como um presente.</span></div>
+      <div><b>Cabe no seu bolso</b><span>Achadinhos a partir de R$ 10, para o autocuidado caber na rotina.</span></div>
+      <div><b>Atendimento de amiga</b><span>Você fala com uma pessoa de verdade no WhatsApp, do primeiro oi ao pedido na sua mão.</span></div>
+    </div>
+    <div class="acts2"><a class="pill" href="#vitrine" data-c="all">Escolher meu mimo</a><a class="pill ghost" href="#kits" data-c="kits">Presentear alguém especial</a></div>
+    <p class="sig"><svg viewBox="0 -18 100 108" aria-hidden="true" id="sigSym"></svg>Com carinho, Dalitha</p>
+  </div>
+</div></section>
+<style>
+.foot{background:var(--blush);border-top:2px solid var(--line);padding:clamp(34px,5vw,56px) max(5vw,16px) 96px}
+.foot>.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.7fr);gap:28px 32px}
+@media(max-width:980px){.foot>.wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.foot>.wrap{grid-template-columns:1fr}}
+.foot h3{font-size:19px;margin-bottom:10px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot li{font-size:15px}.foot ul a{color:var(--ink);text-decoration:none;font-weight:700;display:inline-block;padding:4px 0}.foot ul a:hover{color:var(--pink)}
+.foot .brand p{margin-top:12px;color:var(--soft);font-size:15px;max-width:26em}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.qr{display:block;background:#fff;border-radius:18px;padding:10px 10px 12px;box-shadow:0 0 0 2px var(--line);text-align:center;text-decoration:none;color:var(--ink)}
+.qr:hover{box-shadow:0 0 0 2px var(--pink)}
+.qr .code{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fff}.qr .code svg{width:100%;height:100%;display:block}
+.qr b{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:14px}.qr b svg{width:18px;height:18px;flex:none}
+.qr small{display:block;font-size:12px;color:var(--soft);overflow-wrap:anywhere}
+.fbar{max-width:1240px;margin:28px auto 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-size:13px;color:var(--soft)}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="brand"><a class="logo" href="#" id="fLogo" aria-label="Dalitha, voltar ao início"></a><p>Achadinhos de beleza a partir de R$ 10, escolhidos com carinho para você se cuidar todos os dias.</p></div>
+    <div><h3>Navegue</h3><ul><li><a href="#vitrine" data-c="all">Vitrine</a></li><li><a href="#kits" data-c="kits">Kits de presente</a></li><li><a href="#como-comprar">Como comprar</a></li><li><a href="#nossa-historia">Nossa história</a></li></ul></div>
+    <div><h3>Atendimento</h3><ul><li>Pedidos pelo WhatsApp</li><li>Pix à vista</li><li>Cartão em até 3x sem juros acima de R$ 60</li><li>Entrega ou retirada combinada na conversa</li></ul></div>
+    <div><h3>Siga a Dalitha</h3><div class="qrs" id="qrs"></div></div>
+  </div>
+  <div class="fbar"><span>© 2026 Dalitha · make &amp; beleza</span><span id="foot"></span></div>
+</footer>
+</main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet .bg{position:absolute;inset:0;background:rgba(91,11,55,.35)}
+.sheet .bx{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:18px 18px 24px;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.3}}
+@media(min-width:700px){.sheet{align-items:center}.sheet .bx{border-radius:28px}}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--blush);color:var(--pink);font-size:22px;font-weight:800}
+.sa{width:min(240px,62%);margin:0 auto 6px;display:block}.sa svg{width:100%;height:auto;display:block}
+.sk{width:100%;border-radius:20px;background:var(--blush);overflow:hidden}.sk svg{display:block;width:100%;height:auto}
+.sheet h2{font-size:28px;margin-top:4px;padding-right:44px}.sheet .mt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sheet .mt span{font-size:13px;font-weight:800;background:var(--card);border-radius:999px;padding:2px 10px;box-shadow:inset 0 0 0 2px var(--line)}
+.sheet .bp{font-family:"Baloo 2",sans-serif;font-size:32px;font-weight:800;color:var(--pink);white-space:nowrap}
+.sheet p+p{margin-top:8px}
+.qty{display:flex;align-items:center;gap:10px;margin:14px 0}.qty button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-size:22px;font-weight:800}.qty output{min-width:2ch;text-align:center;font-weight:800;font-size:20px}
+.opt{margin-top:12px}.opt b{display:block;font-size:14px;margin-bottom:6px}.opt .chips{padding:0;flex-wrap:wrap}
+.cline{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.cline .mini{width:48px;height:48px;border-radius:12px;background:var(--blush)}.cline .mini svg{width:100%;height:100%}
+.cline .q{display:flex;align-items:center;gap:4px}.cline .q button{width:36px;height:36px;border-radius:50%;border:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-weight:800}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;font-weight:800}.tot b{font-family:"Baloo 2",sans-serif;font-size:28px;color:var(--pink)}
+.acts{display:grid;gap:8px;margin-top:12px}
+.sum{background:var(--card);border-radius:16px;padding:10px 14px;margin-top:12px;box-shadow:0 0 0 2px var(--line);font-size:15px}.sum div{display:flex;justify-content:space-between;gap:8px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:var(--pink);color:#fff;box-shadow:0 8px 24px rgba(240,24,122,.3);font-weight:800;border-radius:999px;padding:12px 20px;max-width:92vw;text-align:center}
+</style>
+<div class="sheet" id="sheet" hidden><div class="bg" data-close></div><div class="bx" role="dialog" aria-modal="true" aria-labelledby="shT"><button class="x" data-close aria-label="Fechar">×</button><div id="shc"></div></div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script type="module">
+import {P,K,EMB,BASE_DATA} from './catalogo-dados.js';
+{
+/* ===== Configuração ===== */
+const WHATS = ''; // número do WhatsApp da loja: só dígitos, com 55 + DDD. Ex.: 5521999998888
+const INSTAGRAM = '';   // só o @, sem o símbolo. Ex.: 'dalitha.make'
+const TIKTOK = '';      // só o @, sem o símbolo
+const GRUPO_WHATS = ''; // link de convite do grupo: https://chat.whatsapp.com/...
+const SITE_URL = location.origin + '/'; // link do catálogo (QR para compartilhar)
+const CATS = {make:'Make & Lábios', skin:'Skincare', corpo:'Corpo & Cabelo', acess:'Acessórios'};
+
+const PM = Object.fromEntries(P.map(p=>[p.id,p]));
+const KM = Object.fromEntries(K.map(k=>[k.id,k]));
+
+/* ===== Estado ===== */
+let sold = {}, src = 'base';
+let cat = 'all', query = '', undoId = null;
+let cart = [];
+try { const c = JSON.parse(localStorage.getItem('bdh-sacola')||'[]'); if (Array.isArray(c)) cart = c.filter(i=>i && (PM[i.id]||KM[i.id]) && Number.isInteger(i.q) && i.q>0); } catch(e) {}
+const saveCart = () => { try { localStorage.setItem('bdh-sacola', JSON.stringify(cart)); } catch(e) {} };
+
+/* ===== Utilidades ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct = (a,b) => b ? Math.round(a/b*100)+'%' : '—';
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+const avail = id => Math.max(0, PM[id].est - (sold[id]||0));
+const slotAvail = s => s[1].reduce((t,id)=>t+avail(id),0);
+const kitMax = k => Math.min(...k.slots.map(slotAvail));
+const bestOpt = s => s[1].slice().sort((a,b)=>avail(b)-avail(a))[0];
+const stockTxt = n => n<=0 ? ['out','Esgotado'] : n<=3 ? ['low', n===1?'Última unidade!':'Últimas '+n+' unidades!'] : ['', n+' disponíveis'];
+let tt; function toast(m){ const t=$('#toast'); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,3200); }
+
+/* ===== Desenhos 2D ===== */
+const sh = (hex,a) => { const n=parseInt(hex.slice(1),16); let r=n>>16,g=n>>8&255,b=n&255; const t=a<0?0:255,k=Math.abs(a); r=Math.round(r+(t-r)*k); g=Math.round(g+(t-g)*k); b=Math.round(b+(t-b)*k); return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1); };
+const spark = (x,y,s,c) => `<path d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z" fill="${c}"/>`;
+function body(k,c,o){
+ o=o||{}; const d=sh(c,-.28), l=sh(c,.5), w='#fff', G='#f2b23a';
+ switch(k){
+ case 'lapis': return `<g transform="rotate(-28 60 62)"><rect x="51" y="44" width="18" height="56" rx="4" fill="${c}"/><rect x="51" y="44" width="18" height="7" fill="${G}"/><path d="M51 44 60 20 69 44Z" fill="#f6dcb4"/><path d="M56 31 60 20 64 31Z" fill="${c}"/><rect x="54" y="55" width="3.5" height="40" rx="1.7" fill="${w}" opacity=".35"/></g>`;
+ case 'balm': return `<rect x="45" y="22" width="30" height="36" rx="8" fill="${c}"/><rect x="45" y="56" width="30" height="46" rx="8" fill="${l}"/><rect x="45" y="54" width="30" height="5" fill="${G}"/><rect x="50" y="28" width="4" height="24" rx="2" fill="${w}" opacity=".45"/><path d="M60 72c-5-5-12 0-6 6l6 5 6-5c6-6-1-11-6-6z" fill="${c}"/>`;
+ case 'gloss': return `<rect x="51" y="12" width="18" height="32" rx="5" fill="${o.cap||d}"/><rect x="47" y="42" width="26" height="60" rx="10" fill="${w}" opacity=".8" stroke="${d}" stroke-width="2"/><rect x="51" y="54" width="18" height="44" rx="7" fill="${c}"/>${o.magic?spark(57,66,3.5,'#fff')+spark(64,80,3,'#fff3b0')+spark(56,90,2.4,'#fff'):''}<rect x="53" y="58" width="3" height="34" rx="1.5" fill="${w}" opacity=".5"/>`;
+ case 'po': return `<g transform="rotate(-14 60 40)"><rect x="30" y="28" width="60" height="15" rx="7" fill="${o.lid||'#ff8fbf'}"/><rect x="38" y="31" width="20" height="4" rx="2" fill="${w}" opacity=".5"/></g><rect x="26" y="62" width="68" height="38" rx="12" fill="${w}" stroke="#f3c3d7" stroke-width="2"/><ellipse cx="60" cy="63" rx="33" ry="9" fill="${c}"/><ellipse cx="51" cy="61" rx="12" ry="3" fill="${l}"/><rect x="34" y="76" width="52" height="6" rx="3" fill="#ffd1e3"/>`;
+ case 'rimel': return `<g transform="rotate(22 60 60)"><rect x="53" y="12" width="14" height="44" rx="5" fill="#2e1a14"/><rect x="51" y="54" width="18" height="48" rx="7" fill="${c}"/><rect x="51" y="54" width="18" height="5" fill="${G}"/><rect x="54" y="62" width="3" height="34" rx="1.5" fill="${w}" opacity=".35"/></g>`;
+ case 'tubo': return `<rect x="38" y="14" width="44" height="9" rx="2" fill="${d}"/><path d="M38 22h44l-6 66q-16 5-32 0z" fill="${c}"/><rect x="50" y="87" width="20" height="15" rx="4" fill="${w}"/><rect x="47" y="36" width="26" height="30" rx="6" fill="${w}" opacity=".9"/>${o.txt?`<text x="60" y="58" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="18" fill="${d}">${o.txt}</text>`:''}<rect x="42" y="26" width="3.5" height="56" rx="1.7" fill="${w}" opacity=".35"/>`;
+ case 'serum': return `<rect x="52" y="10" width="16" height="20" rx="8" fill="${o.cap||'#3b1730'}"/><rect x="48" y="28" width="24" height="13" rx="3" fill="${G}"/><rect x="40" y="40" width="40" height="62" rx="13" fill="${c}"/><rect x="46" y="58" width="28" height="26" rx="5" fill="${w}" opacity=".9"/><path d="M60 67c-3-3-8 0-4 4l4 3 4-3c4-4-1-7-4-4z" fill="${d}"/><rect x="44" y="46" width="4" height="48" rx="2" fill="${w}" opacity=".35"/>`;
+ case 'espuma': return `<ellipse cx="62" cy="20" rx="15" ry="6" fill="${w}" stroke="${d}" stroke-width="2"/>${[52,57,62,67,72].map(x=>`<line x1="${x}" y1="16" x2="${x}" y2="11" stroke="${d}" stroke-width="2" stroke-linecap="round"/>`).join('')}<rect x="55" y="25" width="10" height="16" fill="${d}"/><rect x="42" y="40" width="36" height="62" rx="11" fill="${c}"/><rect x="48" y="58" width="24" height="24" rx="5" fill="${w}" opacity=".9"/><rect x="46" y="46" width="4" height="48" rx="2" fill="${w}" opacity=".35"/>`;
+ case 'bruma': return `<rect x="54" y="12" width="12" height="9" rx="2" fill="${w}" stroke="${d}" stroke-width="2"/><rect x="50" y="20" width="20" height="12" rx="3" fill="${G}"/><circle cx="44" cy="15" r="2" fill="${d}" opacity=".5"/><circle cx="38" cy="10" r="1.6" fill="${d}" opacity=".4"/><circle cx="37" cy="19" r="1.6" fill="${d}" opacity=".4"/><circle cx="31" cy="14" r="1.3" fill="${d}" opacity=".3"/><rect x="45" y="32" width="30" height="70" rx="10" fill="${c}"/><rect x="50" y="52" width="20" height="30" rx="5" fill="${w}" opacity=".85"/><rect x="49" y="38" width="3.5" height="56" rx="1.7" fill="${w}" opacity=".4"/>`;
+ case 'splash': return `<rect x="47" y="12" width="26" height="18" rx="6" fill="${w}" stroke="${d}" stroke-width="2"/><rect x="52" y="28" width="16" height="10" fill="${d}"/><rect x="34" y="37" width="52" height="65" rx="16" fill="${c}"/><path d="M60 63c-6-7-17 0-8 8l8 7 8-7c9-8-2-15-8-8z" fill="${w}" opacity=".9"/><rect x="40" y="44" width="5" height="50" rx="2.5" fill="${w}" opacity=".35"/>`;
+ case 'esponja': return `<path d="M60 18C80 44 90 60 90 74a30 30 0 0 1-60 0c0-14 10-30 30-56z" fill="${c}"/><ellipse cx="49" cy="66" rx="7" ry="13" fill="${w}" opacity=".35" transform="rotate(20 49 66)"/>${[[66,60],[72,76],[58,86],[50,80],[64,74],[76,88]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="${d}" opacity=".35"/>`).join('')}`;
+ case 'lenco': return `<path d="M48 44q12-18 24 0" fill="${w}" stroke="#e9d6f5" stroke-width="2"/><rect x="22" y="44" width="76" height="54" rx="16" fill="${c}"/><rect x="38" y="50" width="44" height="20" rx="10" fill="${w}" opacity=".92"/><rect x="30" y="80" width="60" height="6" rx="3" fill="${w}" opacity=".45"/>`;
+ }
+ return '';
+}
+const artSvg = p => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="58" r="46" fill="${sh(p.cor,.86)}"/>${spark(20,26,5,'#f2b23a')}${spark(101,92,4,'#ffffff')}<ellipse cx="60" cy="106" rx="30" ry="5" fill="#5b0b37" opacity=".12"/>${body(p.art,p.cor,p.o)}</svg>`;
+const nest = (p,x,y,s) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 120 120">${body(p.art,p.cor,p.o)}</svg>`;
+function kitSvg(k){
+ const items = k.slots.map(s=>PM[s[1][0]]), n = items.length;
+ const s = n<=2?56:n===3?46:38, step = s*.78, x0 = 80-(step*(n-1)+s)/2;
+ const y = k.emb==='kraft' ? 60-s*.62 : 104-s*.86;
+ const pr = items.map((p,i)=>nest(p,x0+i*step,y,s)).join('');
+ let g = '';
+ if (k.emb==='eco') g = `${pr}<path d="M44 44h72l8 64H36z" fill="#ffe3ef" fill-opacity=".45" stroke="#ff9fc6" stroke-width="2" stroke-dasharray="5 4"/><path d="M80 44 64 34v20zM80 44l16-10v20z" fill="#e63950"/><circle cx="80" cy="44" r="4.5" fill="#b81f3d"/>`;
+ else if (k.emb==='kraft') g = `<path d="M60 52q0-24 20-24t20 24" fill="none" stroke="#a87443" stroke-width="5"/>${pr}<path d="M42 54l10-20 10 20zm52 0l12-22 10 22z" fill="#ff9fc6"/><rect x="34" y="52" width="92" height="58" rx="6" fill="#c9965f"/><rect x="34" y="52" width="92" height="7" fill="#b98653"/><path d="M80 80l-13-9v18zm0 0l13-9v18z" fill="#f0187a"/><circle cx="80" cy="80" r="4" fill="#b8105d"/>`;
+ else if (k.emb==='vip') g = `<rect x="28" y="44" width="104" height="66" rx="8" fill="#ff7fb3"/><rect x="38" y="52" width="84" height="52" rx="6" fill="#fff" opacity=".6"/>${pr}<path d="M44 56l20 0-14 26z" fill="#fff" opacity=".35"/><rect x="24" y="34" width="112" height="14" rx="4" fill="#f0187a"/><path d="M80 34l-16-10v18zm0 0l16-10v18z" fill="#f2b23a"/><circle cx="80" cy="34" r="4.5" fill="#d1901f"/>`;
+ else g = `<ellipse cx="80" cy="106" rx="54" ry="9" fill="#ffb3d1"/>${pr}`;
+ return `<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#fff4f8"/>${spark(20,22,6,'#f2b23a')}${spark(142,26,4,'#ffffff')}${spark(146,96,5,'#f2b23a')}${g}</svg>`;
+}
+$('#scene').innerHTML = `<svg viewBox="0 0 380 236" role="img" aria-label="Prateleira rosa com body splash, sérum, gloss e pó banana desenhados"><path d="M48 236V128a142 142 0 0 1 284 0v108z" fill="#fff4f8" stroke="#ffc6dd" stroke-width="3"/><path d="M76 236V134a114 114 0 0 1 228 0v102z" fill="#ffffff" stroke="#ffc6dd" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><svg x="160" y="6" width="60" height="65" viewBox="0 -18 100 108"><path d="M35 6 39-9 45.5-1 50-14 54.5-1 61-9 65 6Z" fill="#F2B23A"/><circle cx="39" cy="-9" r="2.6" fill="#fff" stroke="#E0A020" stroke-width="1.2"/><circle cx="50" cy="-14" r="3" fill="#fff" stroke="#E0A020" stroke-width="1.2"/><circle cx="61" cy="-9" r="2.6" fill="#fff" stroke="#E0A020" stroke-width="1.2"/><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 21C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#B0245F"/><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 21C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#F0187A" transform="translate(50 47) scale(.68) translate(-50 -47)"/><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 21C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#FFC6DD" transform="translate(50 50) scale(.38) translate(-50 -50)"/><path d="M20 22c3-6 9-8 14-6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg>${spark(40,70,9,'#f2b23a')}${spark(346,60,7,'#fff')}${spark(330,150,8,'#f2b23a')}${spark(28,170,6,'#fff')}<rect x="22" y="190" width="336" height="16" rx="8" fill="#f0187a"/><rect x="34" y="206" width="312" height="10" rx="5" fill="#b8105d" opacity=".5"/>${nest(PM.p22,26,98,108)}${nest(PM.p11,118,116,88)}${nest(PM.p3,186,108,96)}${nest(PM.p6,254,126,78)}${nest(PM.p1,302,128,74)}</svg>`;
+
+/* ===== Catálogo ===== */
+const CHIPS = [['all','Todos'],['make','Make & Lábios'],['skin','Skincare'],['corpo','Corpo & Cabelo'],['acess','Acessórios'],['kits','Kits'],['natal','Natal']];
+$('#chips').innerHTML = CHIPS.map(([v,l])=>`<button class="chip" type="button" data-c="${v}" aria-pressed="${v===cat}">${l}</button>`).join('');
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function matchP(p){ if(!query) return true; const q=norm(query.trim()); if(/^#?\d+$/.test(q)) return p.n===+q.replace('#',''); return norm(`${p.nome} ${p.marca} ${CATS[p.cat]}`).includes(q); }
+function matchK(k){ if(!query) return true; const q=norm(query.trim()); if(/^#?\d+$/.test(q)) return false; return norm(k.nome+' '+k.oc+' '+k.slots.map(s=>s[0]).join(' ')).includes(q); }
+function renderCat(){
+ const showP = !['kits','natal'].includes(cat), showK = ['all','kits','natal'].includes(cat);
+ const list = P.filter(p=>(cat==='all'||p.cat===cat||!showP)&&matchP(p));
+ $('#vitrine').hidden = !showP;
+ $('#vtit').textContent = cat==='all' ? 'Vitrine' : (CATS[cat]||'Vitrine');
+ $('#vcount').textContent = list.length===1 ? '1 produto' : list.length+' produtos';
+ $('#grid').innerHTML = list.length ? list.map(p=>{ const [c,t]=stockTxt(avail(p.id)); return `<button class="pc" type="button" data-p="${p.id}"><span class="art">${artSvg(p)}</span><span class="num">#${p.n}</span>${p.preco===10?'<span class="r10">R$10</span>':''}<span class="br">${p.marca}</span><span class="nm">${p.nome}</span><span class="pr">${brl(p.preco)}</span><span class="st ${c}">${t}</span></button>`; }).join('') : `<div class="empty" style="grid-column:1/-1">Nada encontrado para “${esc(query)}”. Tente outro nome ou número.</div>`;
+ const ks = K.filter(k=>(cat!=='natal'||k.oc==='Natal')&&matchK(k));
+ $('#kits').hidden = !showK || (!ks.length && !!query);
+ $('#kgrid').innerHTML = ks.map(k=>{ const m=kitMax(k); return `<button class="kc" type="button" data-k="${k.id}"><span class="ka">${kitSvg(k)}</span><span class="tag ${k.oc==='Natal'?'nt':''}">${k.oc==='Natal'?'Especial de Natal':'Dia a dia'}</span><span class="kn">${k.nome}</span><span class="kl">${k.slots.map(s=>`<span>${s[1].length>1?s[0]+' (à escolha)':s[0]}</span>`).join('')}</span><span class="row"><span class="pr">${brl(k.preco)}</span><span class="av">${m<=0?'Esgotado':m<=3?'Últimos '+m:'Disponível'}</span></span></button>`; }).join('');
+ $('#stamp').textContent = $('#foot').textContent = src==='base' ? `Estoque de ${BASE_DATA}` : 'Estoque atualizado ao vivo';
+ $('#cartN').textContent = cart.reduce((t,i)=>t+i.q,0);
+}
+
+/* ===== Folha (modal) ===== */
+let lastFocus = null;
+function openSheet(html){ lastFocus=document.activeElement; $('#shc').innerHTML=html; $('#sheet').hidden=false; document.body.style.overflow='hidden'; $('#sheet .x').focus(); }
+function closeSheet(){ $('#sheet').hidden=true; document.body.style.overflow=''; undoId=null; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+const qtyHtml = (v,max) => `<div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output id="qv">${v}</output><button type="button" data-q="1" aria-label="Mais">+</button><span class="small">de ${max} disponíveis</span></div>`;
+let sheetCtx = null;
+function openProduct(id){
+ const p=PM[id], a=avail(id), [c,t]=stockTxt(a);
+ sheetCtx={kind:'p',id,q:a?1:0,max:a};
+ openSheet(`<div class="sa">${artSvg(p)}</div><span class="num" style="position:static">#${p.n}</span><h2 id="shT">${p.nome}</h2><p class="small">${p.marca} · ${CATS[p.cat]}</p><div class="mt">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div><span class="bp">${brl(p.preco)}</span> <span class="st ${c}">${t}</span><p style="margin-top:8px">${p.d}</p>${p.uso?`<p class="small"><b>Como usar:</b> ${p.uso}</p>`:''}${a?qtyHtml(1,a):''}<div class="acts"><button class="pill" type="button" data-add ${a?'':'disabled'}>${a?'Pôr na sacolinha':'Esgotado'}</button></div>`);
+}
+function optsHtml(k,sel){ return k.slots.map((s,i)=> s[1].length>1 ? `<div class="opt"><b>${s[0]}</b><div class="chips">${s[1].map(id=>`<button class="chip" type="button" data-o="${i}" data-v="${id}" aria-pressed="${sel[i]===id}" ${avail(id)?'':'disabled'}>${PM[id].curto||PM[id].nome}${avail(id)?'':' (esgotado)'}</button>`).join('')}</div></div>` : '').join(''); }
+function kitLimit(k,sel){ return Math.min(...sel.map(id=>avail(id))); }
+function openKit(k){
+ const sel=k.slots.map(bestOpt), max=kitLimit(k,sel);
+ sheetCtx={kind:'k',id:k.id,q:max?1:0,max,sel};
+ openSheet(`<div class="sk">${kitSvg(k)}</div><h2 id="shT" style="margin-top:10px">${k.nome}</h2><div class="mt"><span>${k.oc==='Natal'?'Especial de Natal':'Dia a dia'}</span>${k.emb?`<span>${EMB[k.emb].nome}</span>`:''}</div><span class="bp">${brl(k.preco)}</span><p style="margin-top:6px">${k.d}</p><p class="small" style="margin-top:6px"><b>Vem no kit:</b> ${k.slots.map(s=>s[0]).join(' + ')}${k.emb?` · embalagem: ${EMB[k.emb].det}`:''}.</p><div id="kopts">${optsHtml(k,sel)}</div><div id="kq">${max?qtyHtml(1,max):'<p class="st out" style="margin-top:10px">Esgotado nessa combinação</p>'}</div><div class="acts"><button class="pill" type="button" data-add ${max?'':'disabled'}>Pôr na sacolinha</button></div>`);
+}
+const cartKey = i => i.id+(i.sel?':'+i.sel.join(','):'');
+function cartLine(i){ if(PM[i.id]){const p=PM[i.id];return{nome:`#${p.n} ${p.nome}`,sub:p.marca,preco:p.preco,art:artSvg(p),max:avail(p.id)};} const k=KM[i.id]; const ch=(i.sel||[]).map((id,j)=>k.slots[j][1].length>1?PM[id].curto:null).filter(Boolean); return{nome:k.nome,sub:ch.join(' · ')||k.oc,preco:k.preco,art:kitSvg(k),max:i.sel?kitLimit(k,i.sel):kitMax(k)}; }
+function cartMsg(){ const ls=cart.map(i=>{const l=cartLine(i);return `• ${i.q}× ${l.nome}${PM[i.id]?'':' ('+l.sub+')'} — ${brl(l.preco*i.q)}`;}); return `Oi! Quero fazer um pedido pelo catálogo da Dalitha:\n${ls.join('\n')}\nTotal: ${brl(cartTotal())}`; }
+const cartTotal = () => cart.reduce((t,i)=>t+cartLine(i).preco*i.q,0);
+function openCart(){
+ sheetCtx={kind:'cart'};
+ if(!cart.length){ openSheet(`<h2 id="shT">Sua sacolinha</h2><p style="margin-top:10px">Está vazia por enquanto. Toque num produto ou kit para colocar aqui.</p><div class="acts"><button class="pill" type="button" data-close>Ver produtos</button></div>`); return; }
+ const href=(WHATS?`https://wa.me/${WHATS}`:'https://wa.me/')+'?text='+encodeURIComponent(cartMsg());
+ openSheet(`<h2 id="shT">Sua sacolinha</h2>${cart.map((i,x)=>{const l=cartLine(i);return `<div class="cline"><span class="mini">${l.art}</span><div><b>${l.nome}</b><div class="small">${esc(l.sub)} · ${brl(l.preco)}</div></div><div class="q"><button type="button" data-cq="${x}" data-d="-1" aria-label="Menos">−</button><b>${i.q}</b><button type="button" data-cq="${x}" data-d="1" aria-label="Mais" ${i.q>=l.max?'disabled':''}>+</button></div></div>`;}).join('')}<div class="tot"><span>Total</span><b>${brl(cartTotal())}</b></div><p class="small">Pix à vista, ou cartão em até 3x sem juros acima de R$ 60. Entrega ou retirada combinada na conversa.</p><div class="acts"><a class="pill" href="${href}" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a><button class="pill ghost" type="button" data-copy>Copiar pedido</button><button class="pill ghost" type="button" data-clear>Esvaziar sacolinha</button></div>`);
+}
+
+function sumBaixa(){}
+/* ===== Eventos ===== */
+document.addEventListener('click', e=>{
+ const t=e.target.closest('button,a'); if(!t) return;
+ const d=t.dataset;
+ if('close' in d){ closeSheet(); return; }
+ if(d.c){ cat=d.c; document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat)); renderCat(); return; }
+ if(d.p){ openProduct(d.p); return; }
+ if(d.k){ openKit(KM[d.k]); return; }
+ if(t.id==='openCart'){ openCart(); return; }
+ if(d.q && sheetCtx){ sheetCtx.q=Math.max(1,Math.min(sheetCtx.max,sheetCtx.q+(+d.q))); $('#qv').textContent=sheetCtx.q; sumBaixa(); return; }
+ if(d.o!==undefined && sheetCtx && sheetCtx.sel){ const k=KM[sheetCtx.id]; sheetCtx.sel[+d.o]=d.v; t.parentElement.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b===t)); sheetCtx.max=kitLimit(k,sheetCtx.sel); sheetCtx.q=Math.min(Math.max(1,sheetCtx.q),sheetCtx.max); $('#kq').innerHTML=sheetCtx.max?qtyHtml(sheetCtx.q,sheetCtx.max):'<p class="st out">Sem estoque nessa combinação</p>'; const b=document.querySelector('#shc [data-add],#shc [data-ok]'); if(b) b.disabled=!sheetCtx.max; sumBaixa(); return; }
+ if('add' in d && sheetCtx && sheetCtx.q){ const it={id:sheetCtx.id,q:sheetCtx.q}; if(sheetCtx.sel) it.sel=sheetCtx.sel.slice(); const ex=cart.find(i=>cartKey(i)===cartKey(it)); const lim=sheetCtx.max; if(ex) ex.q=Math.min(lim,ex.q+it.q); else cart.push(it); saveCart(); renderCat(); closeSheet(); toast('Prontinho, está na sacolinha!'); return; }
+ if(d.cq!==undefined){ const i=cart[+d.cq]; if(!i) return; const l=cartLine(i); i.q=Math.min(l.max,i.q+(+d.d)); if(i.q<=0) cart.splice(+d.cq,1); saveCart(); renderCat(); openCart(); return; }
+ if('copy' in d){ navigator.clipboard.writeText(cartMsg()).then(()=>toast('Pedido copiado! Cole no WhatsApp.'),()=>toast('Não deu para copiar neste aparelho.')); return; }
+ if('clear' in d){ cart=[]; saveCart(); renderCat(); closeSheet(); return; }
+});
+$('#q').addEventListener('input', e=>{ query=e.target.value; renderCat(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('#sheet').hidden) closeSheet(); });
+function railEnd(r){ const c=r.firstElementChild; if(c) r.classList.toggle('end', c.scrollLeft+c.clientWidth>=c.scrollWidth-6); }
+document.addEventListener('scroll', e=>{ const r=e.target.parentElement; if(r&&r.classList&&r.classList.contains('rail')) railEnd(r); }, true);
+const rails = () => document.querySelectorAll('.rail').forEach(railEnd);
+window.addEventListener('resize', rails);
+/* ===== Rodapé: logo, símbolo e QR codes ===== */
+const SYM = document.querySelector('.top .logo .sym').innerHTML;
+$('#fLogo').innerHTML = document.querySelector('.top .logo').innerHTML;
+$('#storySym').innerHTML = SYM; $('#sigSym').innerHTML = SYM;
+function qrSvg(text){
+ if(typeof qrcode!=='function') return '';
+ try{
+  const q=qrcode(0,'H'); q.addData(text); q.make();
+  const n=q.getModuleCount(), m=2, S=n+2*m; let d='';
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) d+=`M${c+m} ${r+m}h1v1h-1z`;
+  const h=Math.round(S*.24), x=(S-h)/2;
+  return `<svg viewBox="0 0 ${S} ${S}" aria-hidden="true"><rect width="${S}" height="${S}" fill="#fff"/><path d="${d}" fill="#5b0b37"/><rect x="${x-1}" y="${x-1}" width="${h+2}" height="${h+2}" rx="2" fill="#fff"/><svg x="${x}" y="${x}" width="${h}" height="${h}" viewBox="0 -18 100 108">${SYM}</svg></svg>`;
+ }catch(e){ return ''; }
+}
+const ICON = {
+ site:'<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z" fill="none" stroke="#f0187a" stroke-width="2" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" fill="none" stroke="#f0187a" stroke-width="2"/></svg>',
+ insta:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#f0187a" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#f0187a" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#f0187a"/></svg>',
+ tiktok:'<svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46" fill="none" stroke="#f0187a" stroke-width="2" stroke-linecap="round"/><path d="M14 3c.6 2.6 2.4 4.2 5 4.4" fill="none" stroke="#f0187a" stroke-width="2" stroke-linecap="round"/></svg>',
+ whats:'<svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="#f0187a" stroke-width="2" stroke-linejoin="round"/></svg>'
+};
+function renderQrs(){
+ const it=[{u:SITE_URL,ic:'site',t:'Catálogo',s:'Compartilhe com uma amiga'}];
+ if(INSTAGRAM) it.push({u:'https://instagram.com/'+encodeURIComponent(INSTAGRAM),ic:'insta',t:'Instagram',s:'@'+INSTAGRAM});
+ if(TIKTOK) it.push({u:'https://www.tiktok.com/@'+encodeURIComponent(TIKTOK),ic:'tiktok',t:'TikTok',s:'@'+TIKTOK});
+ if(GRUPO_WHATS && /^https:\/\//.test(GRUPO_WHATS)) it.push({u:GRUPO_WHATS,ic:'whats',t:'Grupo VIP',s:'Ofertas no WhatsApp'});
+ if(WHATS) it.push({u:'https://wa.me/'+WHATS,ic:'whats',t:'Fale com a gente',s:'WhatsApp da loja'});
+ $('#qrs').innerHTML = it.map(i=>{ const code=qrSvg(i.u); return `<a class="qr" href="${esc(i.u)}" target="_blank" rel="noopener">${code?`<span class="code">${code}</span>`:''}<b>${ICON[i.ic]}${i.t}</b><small>${esc(i.s)}</small></a>`; }).join('');
+}
+renderQrs();
+renderCat(); rails();
+
+/* ===== Estoque ao vivo (GET /api/estoque, o mesmo banco do painel) ===== */
+async function loadEstoque(){
+ try{
+  const r = await fetch('/api/estoque'); const j = await r.json();
+  if(j && j.ok && j.vend && typeof j.vend==='object'){
+   const m={}; for(const [id,n] of Object.entries(j.vend)) if(PM[id] && Number.isInteger(n) && n>0) m[id]=n;
+   sold=m; src='live'; renderCat(); rails();
+  }
+ }catch(e){}
+}
+loadEstoque();
+setInterval(()=>{ if(!document.hidden) loadEstoque(); }, 60000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) loadEstoque(); });
+}
+</script>
+</body>
+</html>

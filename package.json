@@ -1,0 +1,12 @@
+{
+  "name": "dalitha",
+  "private": true,
+  "type": "module",
+  "description": "Dalitha · make & beleza — loja (catálogo) + painel de estoque",
+  "scripts": {
+    "dev:loja": "node scripts/dev-local.mjs loja 3000",
+    "dev:painel": "node scripts/dev-local.mjs painel 3001",
+    "sync": "node scripts/sync-dados.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

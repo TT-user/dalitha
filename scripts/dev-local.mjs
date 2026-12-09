@@ -1,0 +1,49 @@
+// Servidor local para testar sem a Vercel: serve uma pasta (loja ou painel), roda as funções /api
+// e, se ninguém estiver usando a porta 8079, sobe um "Redis de mentira" em memória.
+// Uso:  node scripts/dev-local.mjs loja 3000     |     node scripts/dev-local.mjs painel 3001
+// Rodando os dois ao mesmo tempo, eles compartilham o mesmo banco em memória (como na Vercel).
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const pasta = process.argv[2] || 'loja';
+const porta = Number(process.argv[3] || (pasta === 'painel' ? 3001 : 3000));
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', pasta);
+process.env.KV_REST_API_URL ||= 'http://127.0.0.1:8079';
+process.env.KV_REST_API_TOKEN ||= 'local';
+process.env.PAINEL_SENHA ||= 'teste';
+
+// Redis de mentira (só HSET, HGETALL e HDEL, que é o que a API usa)
+const hashes = {};
+const redis = http.createServer((req, res) => {
+  let b = ''; req.on('data', (c) => (b += c));
+  req.on('end', () => {
+    const [cmd, key, ...a] = JSON.parse(b || '[]'); hashes[key] ??= {}; const h = hashes[key]; let result = null;
+    if (cmd === 'HSET') { for (let i = 0; i < a.length; i += 2) h[a[i]] = a[i + 1]; result = 1; }
+    else if (cmd === 'HGETALL') result = Object.entries(h).flat();
+    else if (cmd === 'HDEL') result = a.filter((k) => delete h[k]).length;
+    res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ result }));
+  });
+});
+redis.on('error', () => {}); // porta ocupada = o outro servidor já subiu o banco
+redis.listen(8079);
+
+const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
+http.createServer(async (req, res) => {
+  const u = new URL(req.url, 'http://local');
+  if (u.pathname.startsWith('/api/')) {
+    const arq = path.join(RAIZ, u.pathname + '.js');
+    if (!arq.startsWith(RAIZ) || !fs.existsSync(arq)) { res.statusCode = 404; return res.end('{}'); }
+    let b = ''; for await (const c of req) b += c;
+    req.query = Object.fromEntries(u.searchParams); req.body = b ? JSON.parse(b) : undefined;
+    res.status = (c) => { res.statusCode = c; return res; };
+    res.json = (o) => { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(o)); };
+    const mod = await import(pathToFileURL(arq).href);
+    return mod.default(req, res);
+  }
+  const arq = path.join(RAIZ, u.pathname === '/' ? 'index.html' : decodeURIComponent(u.pathname));
+  if (!arq.startsWith(RAIZ) || !fs.existsSync(arq) || fs.statSync(arq).isDirectory()) { res.statusCode = 404; return res.end('404'); }
+  res.setHeader('content-type', tipos[path.extname(arq)] || 'application/octet-stream');
+  fs.createReadStream(arq).pipe(res);
+}).listen(porta, () => console.log(`${pasta}: http://localhost:${porta}` + (pasta === 'painel' ? `  (senha: ${process.env.PAINEL_SENHA})` : '')));
