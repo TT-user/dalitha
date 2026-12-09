@@ -2,7 +2,7 @@
 // sacolinha, botões e a página de atendimento). O que ficar vazio simplesmente não aparece.
 export const CONTATO = {
   whats: '',              // WhatsApp da loja: só dígitos, com 55 + DDD. Ex.: '5532999998888'
-  instagram: 'oi.dalitha', // só o @, sem o símbolo
+  instagram: 'lojadalitha', // só o @, sem o símbolo
   tiktok: '',             // só o @, sem o símbolo
   grupo: '',              // link de convite do grupo: 'https://chat.whatsapp.com/...'
   cidade: '',             // onde a loja fica, para aparecer no rodapé e no atendimento. Ex.: 'Caparaó, MG'

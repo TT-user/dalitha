@@ -1,6 +1,6 @@
 # As 10 personas da Dalitha
 
-Hipóteses de trabalho, montadas a partir do mix de produtos (achadinhos de R$ 10 a R$ 25, kits de R$ 19,90 a R$ 79,90), do canal de venda (WhatsApp, Instagram, TikTok, cidades do interior de MG e da serra do RJ) e dos dados de mercado no fim do arquivo.
+Hipóteses de trabalho, montadas a partir do mix de produtos (achadinhos de R$ 10 a R$ 25, kits de R$ 19,90 a R$ 72,90), do canal de venda (WhatsApp, Instagram, TikTok, cidades do interior de MG e da serra do RJ) e dos dados de mercado no fim do arquivo.
 **Valide com as vendas:** a cada pedido, anote no painel (campo Observação) qual persona parece ser. Depois de 30 a 50 vendas, reordene a lista pelo que de fato vende e fideliza.
 
 Regra fixa: toda persona é **adulta**. Nunca usar criança ou adolescente maquiada em imagem.
@@ -59,7 +59,7 @@ Regra fixa: toda persona é **adulta**. Nunca usar criança ou adolescente maqui
 
 ## 5. Rafael · o homem que presenteia (22–45)
 - **Quem é:** namorado, marido ou filho que quer acertar no presente da namorada, esposa ou mãe e não entende de maquiagem.
-- **Compra:** Kit Natal Autocuidado (R$ 49,90), Kit Luxo Spa VIP (R$ 79,90), body splash.
+- **Compra:** Kit Natal Autocuidado (R$ 47,90), Kit Luxo Spa VIP (R$ 72,90), body splash.
 - **Gatilhos:** "acerta no presente", tudo resolvido numa mensagem, já embalado, data comemorativa chegando.
 - **Objeções:** "não sei o que ela usa". Resposta: kits que servem para qualquer pele, ajuda na escolha pelo WhatsApp.
 - **Imagem que converte:** caixa VIP ou sacola kraft com laço, preço grande, frase direta "presente que ela vai amar".

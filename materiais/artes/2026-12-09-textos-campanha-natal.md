@@ -8,9 +8,9 @@ Seis artes de story (1080×1920) e um Reels de 19 s, todas nesta pasta. A mesma 
 |---|---|---|---|---|
 | `2026-12-09-story-trio-perfumado-rafael.png` | Kit Natalino Trio Perfumado | R$ 59,90 | Rafael, o homem que presenteia | 18h às 22h |
 | `2026-12-09-story-amigo-secreto-carla.png` | Kit Natalino Amigo Secreto | R$ 29,90 | Carla, do amigo secreto | 12h às 14h e 20h às 22h |
-| `2026-12-09-story-luxo-spa-neide.png` | Kit Natalino Luxo Spa VIP | R$ 79,90 | Dona Neide, avó e madrinha | 9h às 11h e 18h às 20h |
+| `2026-12-09-story-luxo-spa-neide.png` | Kit Natalino Luxo Spa VIP | R$ 72,90 | Dona Neide, avó e madrinha | 9h às 11h e 18h às 20h |
 | `2026-12-09-story-skincare-3-passos-juliana.png` | Kit Skincare Facial 3 Passos | R$ 49,90 | Juliana, iniciante no skincare | 20h às 23h |
-| `2026-12-09-story-olhar-bolsa-patricia.png` | Kit Olhar Marcante & Remoção | R$ 24,90 | Patrícia, a prática da bolsa | 7h às 8h e 12h às 13h |
+| `2026-12-09-story-olhar-bolsa-patricia.png` | Kit Olhar Marcante & Remoção | R$ 21,90 | Patrícia, a prática da bolsa | 7h às 8h e 12h às 13h |
 | `2026-12-09-story-gloss-magico-bia.png` | Lip Gloss Gold Magic | R$ 10,00 | Bia, do achadinho de R$ 10 | 19h à meia-noite |
 | `2026-12-09-reels-kits-natal.mp4` | Os seis, com abertura e fechamento | | | 20h às 22h |
 
@@ -41,15 +41,15 @@ para lá.
 > Responde EU QUERO 💕
 
 **Luxo Spa VIP (Dona Neide)**
-> Presente com laço e tudo 🎀 Kit Spa VIP: espuma de limpeza, sérum Melu, bruma e gloss por R$ 79,90
-> (ou 3x de R$ 26,63 sem juros). Manda um áudio pra gente que a gente separa 💕
+> Presente com laço e tudo 🎀 Kit Spa VIP: espuma de limpeza, sérum Melu, bruma e gloss por R$ 72,90
+> (ou 3x de R$ 24,30 sem juros). Manda um áudio pra gente que a gente separa 💕
 
 **Skincare 3 Passos (Juliana)**
 > Rotina de pele em 3 passos ✨ Espuma com escova, sérum 10 em 1 e máscara de vitamina C por R$ 49,90.
 > Quer a sua? Responde QUERO MINHA ROTINA 💕
 
 **Olhar Marcante (Patrícia)**
-> Cabe na bolsa, salva o dia 👜 Rímel Lash Brown + lenço demaquilante por R$ 24,90. Responde EU QUERO 💕
+> Cabe na bolsa, salva o dia 👜 Rímel Lash Brown + lenço demaquilante por R$ 21,90. Responde EU QUERO 💕
 
 **Gloss mágico (Bia)**
 > Gloss mágico por R$ 10 ✨ Lip Gloss Gold Magic da Febella, com brilho dourado. Responde EU QUERO 💕
@@ -60,9 +60,9 @@ para lá.
 >
 > 🎀 Trio Perfumado (3 body splash) · R$ 59,90
 > 🎀 Amigo Secreto · R$ 29,90
-> 🎀 Spa VIP · R$ 79,90
+> 🎀 Spa VIP · R$ 72,90
 > 🎀 Rotina de pele em 3 passos · R$ 49,90
-> 🎀 Olhar Marcante · R$ 24,90
+> 🎀 Olhar Marcante · R$ 21,90
 > ✨ Gloss mágico · R$ 10
 >
 > Comenta EU QUERO ou chama no direct 💕 Pix à vista ou 3x sem juros acima de R$ 60.

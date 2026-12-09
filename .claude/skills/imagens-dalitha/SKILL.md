@@ -19,7 +19,7 @@ Toda arte sai daqui: mesma cara, uma persona por arte, verdade nos preços e no 
 - Preço, nome e fabricante: `shared/catalogo-dados.js` (fonte única do catálogo).
 - Estoque: painel (`https://dalitha-loja.vercel.app/api/estoque` mostra o que foi vendido e o que entrou). Se não der para conferir hoje, **não** coloque número de unidades; use "Monte já o seu", "Novidade", ou deixe vazio.
 - Imagem do produto, nesta ordem: a foto real já tratada em `shared/fotos/` (kits k3, k4, k7 e k8 em 09/12/2026, 800×600); senão o original em `materiais/fotos-reais/`; senão o desenho 2D em `materiais/desenhos-2d/produtos/` ou `kits/` (PNG com fundo transparente). O k8 (Kit Natalino Trio Perfumado) não tem desenho: use a foto `shared/fotos/k8.webp`. Nunca produto inventado por IA.
-- Instagram da loja: `@oi.dalitha` (campo `handle`; os contatos ficam em `loja/js/contato.js`). Loja no ar: `dalitha-loja.vercel.app`.
+- Instagram da loja: `@lojadalitha` (campo `handle`; os contatos ficam em `loja/js/contato.js`). Loja no ar: `dalitha-loja.vercel.app`.
 
 ## Gerar o PNG
 Modelos em `templates/` (HTML + `base.css` + `arte.js`), dados em JSON:
@@ -48,7 +48,7 @@ No `story-oferta`, o subtítulo vai em **até ~40 caracteres** (uma linha): com 
 ## Reels e vídeo de status
 O Reels é feito das artes de story já geradas (uma oferta por arte), com abertura e fechamento da marca:
 ```bash
-npm run reel -- materiais/artes/2026-12-09-reels-kits-natal.mp4 materiais/artes/2026-12-09-story-*.png --abre "Kits de Natal|Prontos para presentear" --fecha "Quer o seu?|Chama no direct ou no WhatsApp|@oi.dalitha" --tempo 2.5
+npm run reel -- materiais/artes/2026-12-09-reels-kits-natal.mp4 materiais/artes/2026-12-09-story-*.png --abre "Kits de Natal|Prontos para presentear" --fecha "Quer o seu?|Chama no direct ou no WhatsApp|@lojadalitha" --tempo 2.5
 ```
 - Sai MP4 1080×1920, H.264, 30 qps, **sem áudio**: a música entra no Instagram, que tem biblioteca licenciada. Nunca embutir música de terceiros.
 - Cada arte fica `--tempo` segundos com zoom lento e fusão. Até ~20 s no total; o arquivo precisa ficar abaixo de 16 MB para o status do WhatsApp.

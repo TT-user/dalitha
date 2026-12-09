@@ -70,6 +70,12 @@ mudam o estoque da loja. O banco some quando o servidor para.
 - **Estoque inicial**: lote de 07/12/2026, 317 unidades (`materiais/fornecedor/`). Produto novo começa
   em 0 e o que ele tem vem das entradas (o cadastro já registra a primeira).
 - **Preço de venda**: cenário conservador da planilha do fornecedor (o otimista está no PDF).
+- **Preço de kit (auditoria de 09/12/2026):** o kit **nunca custa mais que os mesmos produtos avulsos**,
+  porque a cliente vê os dois preços lado a lado no catálogo. Regra: soma dos avulsos na opção mais
+  barata menos R$ 0,10, com a embalagem de brinde (pode ser menos, nunca mais). O `npm run sync` avisa se
+  algum kit sair da regra. Na auditoria, quatro kits estavam acima e baixaram: Pele Aveludada 24,90 →
+  19,90 · Olhar Marcante 24,90 → 21,90 · Autocuidado & Perfumaria 49,90 → 47,90 · Luxo Spa VIP 79,90 →
+  72,90. Os preços da página 2 do PDF do fornecedor não levavam em conta o preço avulso.
 - **Custo**: custo real por unidade com frete rateado. O de partida fica **só** em
   `painel/api/painel.js` → `CUSTOS`. Depois de uma entrada, vale o **custo médio**: a entrada mistura o
   custo novo com o das peças que ainda estão na prateleira (`custoMedio()`, que refaz a história em
@@ -107,7 +113,7 @@ mudam o estoque da loja. O banco some quando o servidor para.
 
 ## Atendimento e políticas (`/atendimento/`, desde 09/12/2026)
 - O rodapé (`js/rodape.js`) e a página "Compre tranquila" leem os contatos do `js/contato.js`: o que
-  estiver vazio não aparece. Instagram: `oi.dalitha`. WhatsApp, cidade e horário ainda vazios.
+  estiver vazio não aparece. Instagram: `lojadalitha`. WhatsApp, cidade e horário ainda vazios.
 - **Base legal, não muda:** defeito em produto não durável, 30 dias para reclamar (CDC art. 26); compra
   feita fora da loja (WhatsApp ou Instagram com entrega), 7 dias para desistir com o valor todo de volta
   (art. 49).

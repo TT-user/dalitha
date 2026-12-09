@@ -6,7 +6,7 @@
 //   shared/fotos/*           → <app>/fotos/              (fotos reais dos kits e produtos)
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arquivos = [
   ['shared/catalogo-dados.js', 'catalogo-dados.js'],
@@ -24,4 +24,18 @@ for (const destino of ['loja', 'painel']) {
     fs.cpSync(fotos, path.join(raiz, destino, 'fotos'), { recursive: true });
     console.log(`ok → ${destino}/fotos/ (${fs.readdirSync(fotos).length} arquivos)`);
   }
+}
+
+// Coerência de preço: kit nunca mais caro que os mesmos produtos avulsos (na opção mais barata).
+// Regra da loja: soma dos avulsos menos R$ 0,10, com a embalagem de brinde (pode ser menos, nunca mais).
+const { P, K } = await import(pathToFileURL(path.join(raiz, 'shared', 'catalogo-dados.js')).href);
+const PM = Object.fromEntries(P.map((p) => [p.id, p]));
+const moeda = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+const fora = K.map((k) => ({ k, soma: k.slots.reduce((t, s) => t + Math.min(...s[1].map((id) => PM[id].preco)), 0) }))
+  .filter(({ k, soma }) => k.preco > soma - 0.1 + 1e-9);
+if (fora.length) {
+  console.warn('\nATENÇÃO: kit acima da regra (soma dos avulsos menos R$ 0,10):');
+  for (const { k, soma } of fora) console.warn(`  ${k.id} ${k.nome}: ${moeda(k.preco)}; avulsos somam ${moeda(soma)} → no máximo ${moeda(soma - 0.1)}`);
+} else {
+  console.log('preços dos kits: ok (nenhum acima dos produtos avulsos)');
 }
