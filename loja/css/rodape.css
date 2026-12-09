@@ -1,0 +1,37 @@
+/* Rodapé da loja (js/rodape.js), o mesmo em todas as páginas.
+   Computador: marca | Compre tranquila | Navegue | QR do Instagram.
+   Tablet: marca em cima, centralizada; embaixo as duas listas e o QR.
+   Celular: tudo centralizado, marca, QR e as duas listas lado a lado. */
+.foot{background:var(--blush);border-top:2px solid var(--line);padding:clamp(36px,5vw,60px) max(5vw,16px) 96px}
+.fgrid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.85fr) 210px;gap:32px 40px;align-items:start}
+.fbrand .logo{display:inline-flex}
+.fbrand p{margin-top:12px;color:var(--soft);font-size:15px;line-height:1.5;max-width:24em}
+.fbrand .fcid{margin-top:8px;font-weight:800;color:var(--dila)}
+.foot h3{font-size:18px;margin-bottom:6px}
+.fcol ul{list-style:none;margin:0;padding:0;display:grid}
+.fcol a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;display:inline-flex;align-items:center;min-height:40px}
+.fcol a:hover{color:var(--pink)}
+.fsoc h3{margin-bottom:10px}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.qr{display:block;background:#fff;border-radius:20px;padding:12px 12px 14px;box-shadow:0 0 0 2px var(--line);text-align:center;text-decoration:none;color:var(--ink)}
+.qr:hover{box-shadow:0 0 0 2px var(--pink)}
+.qr .code{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fff}.qr .code svg{width:100%;height:100%;display:block}
+.qr b{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:15px}.qr b svg{width:18px;height:18px;flex:none}
+.qr small{display:block;font-size:13px;font-weight:700;color:var(--pink);overflow-wrap:anywhere}
+.qr small.qd{font-weight:600;color:var(--soft);font-size:12px;margin-top:2px}
+.fbar{max-width:1100px;margin:32px auto 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-size:13px;color:var(--soft)}
+@media (pointer:coarse){.fcol a{min-height:44px}}
+@media(max-width:980px){
+  .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 210px}
+  .fbrand{grid-column:1/-1;display:grid;justify-items:center;text-align:center}
+  .fbrand p{margin-inline:auto}
+}
+@media(max-width:640px){
+  .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 16px;text-align:center}
+  .fsoc{grid-column:1/-1;order:-1;justify-self:center;width:100%;max-width:calc(var(--n,1) * 210px + (var(--n,1) - 1) * 12px)}
+  .fbrand{order:-2}
+  .fsoc .qrs{grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
+  .fcol a{justify-content:center}
+  .fbar{justify-content:center;text-align:center}
+}
+@media(max-width:380px){.fsoc .qrs{grid-template-columns:1fr}.fsoc{max-width:230px}}

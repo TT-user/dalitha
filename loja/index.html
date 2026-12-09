@@ -15,6 +15,7 @@
 <meta property="og:image" content="/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/rodape.css?v=1">
 <style>
 /* VOICE: doce e animada, modo "princesinha" — fala como amiga que indica achadinho
    IDEA: a penteadeira de uma loja de make: cada produto desenhado em 2D numa prateleira rosa
@@ -147,6 +148,8 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}:focus-visible{
 .faq{margin-top:22px;display:grid;gap:8px}
 .faq details{background:var(--card);border-radius:18px;padding:4px 16px;box-shadow:0 0 0 2px var(--line)}
 .faq summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.faq details p{padding-bottom:12px}
+.faq details a,.how .more a{color:var(--pink);font-weight:800}
+.how .more{margin-top:16px}.how .more a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.how .more a:hover{text-decoration:underline}
 </style>
 <section class="band how" id="como-comprar"><div class="wrap">
   <h2>Como comprar</h2>
@@ -158,8 +161,10 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}:focus-visible{
   <div class="faq">
     <details><summary>As quantidades são reais?</summary><p>Sim. Os números mostram o que temos em mãos e caem a cada venda. Antes de fechar, a gente confirma tudo com você no WhatsApp.</p></details>
     <details><summary>Posso escolher a cor ou a fragrância?</summary><p>Nos kits com opção você escolhe direto na sacolinha. Nos batons e glosses, pergunte as cores disponíveis na conversa.</p></details>
-    <details><summary>Os kits já vêm embalados?</summary><p>Sim: saquinho com laço, sacola kraft ou caixa com visor, dependendo do kit. Está escrito em cada um.</p></details>
+    <details><summary>Os kits já vêm embalados?</summary><p>Sim, prontos para presentear. A embalagem de cada kit está escrita nele.</p></details>
+    <details><summary>E se eu precisar trocar?</summary><p>Produto com defeito tem troca ou dinheiro de volta, e quem compra com entrega tem 7 dias para desistir. Está tudo explicado em <a href="/atendimento/#trocas">Trocas e devoluções</a>.</p></details>
   </div>
+  <p class="more"><a href="/atendimento/">Pagamento, entrega, trocas e tudo o que você precisa saber para comprar tranquila →</a></p>
 </div></section>
 <style>
 .story{background:#fff;border-top:2px solid var(--line)}
@@ -201,32 +206,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}:focus-visible{
     <p class="sig"><svg viewBox="0 -18 100 108" aria-hidden="true" id="sigSym"></svg>Com carinho, Dalitha</p>
   </div>
 </div></section>
-<style>
-.foot{background:var(--blush);border-top:2px solid var(--line);padding:clamp(34px,5vw,56px) max(5vw,16px) 96px}
-.foot>.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.7fr);gap:28px 32px}
-@media(max-width:980px){.foot>.wrap{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.foot>.wrap{grid-template-columns:1fr}}
-.foot h3{font-size:19px;margin-bottom:10px}
-.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.foot li{font-size:15px}.foot ul a{color:var(--ink);text-decoration:none;font-weight:700;display:inline-block;padding:4px 0}.foot ul a:hover{color:var(--pink)}
-.foot .brand p{margin-top:12px;color:var(--soft);font-size:15px;max-width:26em}
-.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
-.qr{display:block;background:#fff;border-radius:18px;padding:10px 10px 12px;box-shadow:0 0 0 2px var(--line);text-align:center;text-decoration:none;color:var(--ink)}
-.qr:hover{box-shadow:0 0 0 2px var(--pink)}
-.qr .code{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fff}.qr .code svg{width:100%;height:100%;display:block}
-.qr b{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:14px}.qr b svg{width:18px;height:18px;flex:none}
-.qr small{display:block;font-size:12px;color:var(--soft);overflow-wrap:anywhere}
-.fbar{max-width:1240px;margin:28px auto 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-size:13px;color:var(--soft)}
-</style>
-<footer class="foot">
-  <div class="wrap">
-    <div class="brand"><a class="logo" href="#" id="fLogo" aria-label="Dalitha, voltar ao início"></a><p>Achadinhos de beleza a partir de R$ 10, escolhidos com carinho para você se cuidar todos os dias.</p></div>
-    <div><h3>Navegue</h3><ul><li><a href="#vitrine" data-c="all">Vitrine</a></li><li><a href="#kits" data-c="kits">Kits de presente</a></li><li><a href="#como-comprar">Como comprar</a></li><li><a href="#nossa-historia">Nossa história</a></li></ul></div>
-    <div><h3>Atendimento</h3><ul><li>Pedidos pelo WhatsApp</li><li>Pix à vista</li><li>Cartão em até 3x sem juros acima de R$ 60</li><li>Entrega ou retirada combinada na conversa</li></ul></div>
-    <div><h3>Siga a Dalitha</h3><div class="qrs" id="qrs"></div></div>
-  </div>
-  <div class="fbar"><span>© 2026 Dalitha · make &amp; beleza</span><span id="foot"></span></div>
-</footer>
+<footer class="foot" id="rodape"></footer><!-- montado pelo js/rodape.js, igual em todas as páginas -->
 </main>
 
 <style>
@@ -259,13 +239,11 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}:focus-visible{
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script type="module">
 import {P,K,EMB,BASE_DATA} from './catalogo-dados.js';
+import {CONTATO} from './js/contato.js';
+import {montarRodape} from './js/rodape.js';
 {
-/* ===== Configuração ===== */
-const WHATS = ''; // número do WhatsApp da loja: só dígitos, com 55 + DDD. Ex.: 5521999998888
-const INSTAGRAM = '';   // só o @, sem o símbolo. Ex.: 'dalitha.make'
-const TIKTOK = '';      // só o @, sem o símbolo
-const GRUPO_WHATS = ''; // link de convite do grupo: https://chat.whatsapp.com/...
-const SITE_URL = location.origin + '/'; // link do catálogo (QR para compartilhar)
+/* ===== Configuração (WhatsApp, Instagram e outras redes ficam em js/contato.js) ===== */
+const WHATS = CONTATO.whats;
 const CATS = {make:'Make & Lábios', skin:'Skincare', corpo:'Corpo & Cabelo', acess:'Acessórios'};
 
 const PM = Object.fromEntries(P.map(p=>[p.id,p]));
@@ -418,35 +396,10 @@ function railEnd(r){ const c=r.firstElementChild; if(c) r.classList.toggle('end'
 document.addEventListener('scroll', e=>{ const r=e.target.parentElement; if(r&&r.classList&&r.classList.contains('rail')) railEnd(r); }, true);
 const rails = () => document.querySelectorAll('.rail').forEach(railEnd);
 window.addEventListener('resize', rails);
-/* ===== Rodapé: logo, símbolo e QR codes ===== */
+/* ===== Símbolo da história e rodapé (js/rodape.js) ===== */
 const SYM = document.querySelector('.top .logo .sym').innerHTML;
-$('#fLogo').innerHTML = document.querySelector('.top .logo').innerHTML;
 $('#storySym').innerHTML = SYM; $('#sigSym').innerHTML = SYM;
-function qrSvg(text){
- if(typeof qrcode!=='function') return '';
- try{
-  const q=qrcode(0,'H'); q.addData(text); q.make();
-  const n=q.getModuleCount(), m=2, S=n+2*m; let d='';
-  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) d+=`M${c+m} ${r+m}h1v1h-1z`;
-  const h=Math.round(S*.24), x=(S-h)/2;
-  return `<svg viewBox="0 0 ${S} ${S}" aria-hidden="true"><rect width="${S}" height="${S}" fill="#fff"/><path d="${d}" fill="#5b0b37"/><rect x="${x-1}" y="${x-1}" width="${h+2}" height="${h+2}" rx="2" fill="#fff"/><svg x="${x}" y="${x}" width="${h}" height="${h}" viewBox="0 -18 100 108">${SYM}</svg></svg>`;
- }catch(e){ return ''; }
-}
-const ICON = {
- site:'<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z" fill="none" stroke="#f0187a" stroke-width="2" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" fill="none" stroke="#f0187a" stroke-width="2"/></svg>',
- insta:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#f0187a" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#f0187a" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#f0187a"/></svg>',
- tiktok:'<svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46" fill="none" stroke="#f0187a" stroke-width="2" stroke-linecap="round"/><path d="M14 3c.6 2.6 2.4 4.2 5 4.4" fill="none" stroke="#f0187a" stroke-width="2" stroke-linecap="round"/></svg>',
- whats:'<svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="#f0187a" stroke-width="2" stroke-linejoin="round"/></svg>'
-};
-function renderQrs(){
- const it=[{u:SITE_URL,ic:'site',t:'Catálogo',s:'Compartilhe com uma amiga'}];
- if(INSTAGRAM) it.push({u:'https://instagram.com/'+encodeURIComponent(INSTAGRAM),ic:'insta',t:'Instagram',s:'@'+INSTAGRAM});
- if(TIKTOK) it.push({u:'https://www.tiktok.com/@'+encodeURIComponent(TIKTOK),ic:'tiktok',t:'TikTok',s:'@'+TIKTOK});
- if(GRUPO_WHATS && /^https:\/\//.test(GRUPO_WHATS)) it.push({u:GRUPO_WHATS,ic:'whats',t:'Grupo VIP',s:'Ofertas no WhatsApp'});
- if(WHATS) it.push({u:'https://wa.me/'+WHATS,ic:'whats',t:'Fale com a gente',s:'WhatsApp da loja'});
- $('#qrs').innerHTML = it.map(i=>{ const code=qrSvg(i.u); return `<a class="qr" href="${esc(i.u)}" target="_blank" rel="noopener">${code?`<span class="code">${code}</span>`:''}<b>${ICON[i.ic]}${i.t}</b><small>${esc(i.s)}</small></a>`; }).join('');
-}
-renderQrs();
+montarRodape($('#rodape'));
 renderCat(); rails();
 
 /* ===== Estoque ao vivo (GET /api/estoque, o mesmo banco do painel) ===== */

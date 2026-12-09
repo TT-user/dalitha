@@ -40,7 +40,7 @@ const redis = http.createServer((req, res) => {
 redis.on('error', () => {}); // porta ocupada = o outro servidor já subiu o banco
 redis.listen(8079);
 
-const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.json': 'application/json' };
+const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css','.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.json': 'application/json' };
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://local');
   if (u.pathname.startsWith('/api/')) {
@@ -53,7 +53,8 @@ http.createServer(async (req, res) => {
     const mod = await import(pathToFileURL(arq).href);
     return mod.default(req, res);
   }
-  const arq = path.join(RAIZ, u.pathname === '/' ? 'index.html' : decodeURIComponent(u.pathname));
+  let arq = path.join(RAIZ, decodeURIComponent(u.pathname));
+  if (arq.startsWith(RAIZ) && fs.existsSync(arq) && fs.statSync(arq).isDirectory()) arq = path.join(arq, 'index.html'); // /atendimento/ → atendimento/index.html, como na Vercel
   if (!arq.startsWith(RAIZ) || !fs.existsSync(arq) || fs.statSync(arq).isDirectory()) { res.statusCode = 404; return res.end('404'); }
   res.setHeader('content-type', tipos[path.extname(arq)] || 'application/octet-stream');
   fs.createReadStream(arq).pipe(res);

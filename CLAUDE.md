@@ -40,7 +40,12 @@ shared/                   FONTE ÚNICA (o sync copia para loja/ e painel/)
   api/_db.js              banco (Upstash REST) e as contas de estoque
   api/foto.js             GET /api/foto?id=p26&v=… (foto de produto cadastrado no painel)
   fotos/                  fotos reais já tratadas (kits: 800x600 WebP, 4:3)
-loja/                     index.html · api/estoque.js · js/protecao.js · cópias do shared · favicon.svg · og.png
+loja/                     index.html · api/estoque.js · cópias do shared · favicon.svg · og.png
+  js/contato.js           WhatsApp, Instagram, TikTok, grupo, cidade e horário (um lugar só para a loja toda)
+  js/rodape.js            rodapé igual em todas as páginas (+ css/rodape.css), com o QR do Instagram
+  js/protecao.js          texto sem seleção nem cópia
+  atendimento/            /atendimento/ "Compre tranquila": como comprar, pagamento, entrega, trocas,
+                          cuidados, privacidade e contato
 painel/                   index.html · api/painel.js (CUSTOS aqui) · cópias do shared · favicon.svg
 scripts/dev-local.mjs     servidor local com Redis em memória (sem Vercel)
 scripts/sync-dados.mjs    copia o shared/ para loja/ e painel/
@@ -99,7 +104,22 @@ mudam o estoque da loja. O banco some quando o servidor para.
 - Em `materiais/fotos-reais/a-confirmar/` estão duas fotos de kits que **não batem com nenhum kit do
   catálogo** (ver Pendências).
 
+## Atendimento e políticas (`/atendimento/`, desde 09/12/2026)
+- O rodapé (`js/rodape.js`) e a página "Compre tranquila" leem os contatos do `js/contato.js`: o que
+  estiver vazio não aparece. Instagram: `oi.dalitha`. WhatsApp, cidade e horário ainda vazios.
+- **Base legal, não muda:** defeito em produto não durável, 30 dias para reclamar (CDC art. 26); compra
+  feita fora da loja (WhatsApp ou Instagram com entrega), 7 dias para desistir com o valor todo de volta
+  (art. 49).
+- **Escolhas da loja, escritas na página e a confirmar com a irmã:** produto devolvido por desistência
+  volta sem uso e na embalagem original; kit de presente troca a opção (fragrância, sérum) em até 7 dias,
+  lacrado, se tiver estoque; taxa de entrega sempre avisada antes do pagamento; dados do cliente só para o
+  pedido, apagados se ele pedir. Mudou a política? Mude o texto na seção `#trocas` da página.
+- O aviso contra golpe (`#pagamento`) diz que a loja só combina pagamento pelo WhatsApp dela e pelo
+  Instagram oficial: se abrirem outro canal, atualize o aviso.
+
 ## Publicar na Vercel
+**No ar desde 09/12/2026:** a loja em **https://dalitha-loja.vercel.app** (projeto `dalitha-loja`, Root
+Directory `loja/`, publica sozinha a cada push na `main`). Falta o painel e o banco (passos 2 e 3).
 Um repositório, **dois projetos** na Vercel:
 1. Projeto `dalitha` → Root Directory `loja/` (sem framework, sem build).
 2. Projeto `dalitha-painel` → Root Directory `painel/` + variável `PAINEL_SENHA`.
@@ -129,7 +149,8 @@ Depois: domínio próprio na loja e o painel em subdomínio (ex.: `painel.domini
 - Antes de entregar uma mudança, teste com `npm run dev:loja` e `npm run dev:painel`.
 
 ## Pendências
-- [ ] **Repositório `TT-user/dalitha` privado** e o primeiro push (os commits estão só no notebook).
+- [ ] **Painel na Vercel** (`dalitha-painel`, Root Directory `painel/`, `PAINEL_SENHA`) e o **Upstash
+      Redis** ligado aos dois projetos. Sem o banco, a loja mostra o estoque do lote e o painel não grava.
 - [ ] **Duas fotos de kit sem kit no catálogo** (`materiais/fotos-reais/a-confirmar/`): body splash
       morango + pó banana Lady Beauty + esponja Ruby Rose; bruma antioleosidade + lenço Vivai + pó banana
       vegano, com etiqueta R$ 49,99. Falta saber se são kits novos (nome, preço) ou trocas de k2, k5 ou k6.
@@ -137,7 +158,9 @@ Depois: domínio próprio na loja e o painel em subdomínio (ex.: `painel.domini
       de Natal; o catálogo ainda diz celofane, kraft, caixa VIP ou sem embalagem nos k1 a k7. Confirmar a
       embalagem real de cada um e o custo da sacola transparente (hoje R$ 2,50 estimado no `pvc`).
 - [ ] Fotos de k1, k2, k5 e k6 e dos 25 produtos.
-- [ ] Número do WhatsApp da loja, @ do Instagram, @ do TikTok e link do grupo → constantes no topo do script de `loja/index.html` (`WHATS`, `INSTAGRAM`, `TIKTOK`, `GRUPO_WHATS`). Os QR codes do rodapé aparecem sozinhos quando preenchidos.
+- [ ] Número do WhatsApp da loja, @ do TikTok, link do grupo, cidade e horário → `loja/js/contato.js`
+      (o Instagram já está). QR codes, botões e a página de atendimento se ajustam sozinhos.
+- [ ] Confirmar as escolhas da loja na política de trocas (ver "Atendimento e políticas").
 - [ ] `og:image` com URL absoluta depois do domínio (prévia do link no WhatsApp).
 - [ ] Importar as vendas anotadas na planilha (`materiais/planilha/`) e/ou no controle do claude.ai para o Redis.
 - [ ] Domínio próprio + painel em subdomínio.
