@@ -6,19 +6,22 @@
 #arte{width:1080px;height:1920px;background:linear-gradient(180deg,#fff 0%,#fff 45%,var(--blush) 100%)}
 .zona{position:absolute;left:0;right:0;top:250px;bottom:340px;display:flex;flex-direction:column;align-items:center;padding:0 70px}
 .logo{height:70px}
-.faixa{margin-top:34px;background:var(--sun);color:#4A2A00;font-family:"Baloo 2";font-weight:800;font-size:44px;border-radius:999px;padding:6px 40px}
-.foto{position:relative;margin-top:30px;width:860px;height:640px;display:grid;place-items:center}
-.foto::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:var(--alicia)}
-.foto img{position:relative;max-width:640px;max-height:620px;object-fit:contain;filter:drop-shadow(0 30px 24px rgba(91,11,55,.18))}
-.selo{top:-10px;right:40px;width:220px;height:220px;font-size:64px;transform:rotate(-10deg)}
-h1{text-align:center;font-size:100px;margin-top:26px}
-.sub{text-align:center;font-size:42px;font-weight:700;color:var(--dila);margin-top:12px}
+/* tudo da zona (1330 px de altura) precisa caber sem encolher a foto: com um subtítulo de 1 linha sobra ~25 px.
+   Subtítulo: até ~40 caracteres para ficar em 1 linha. */
+.faixa{margin-top:24px;background:var(--sun);color:#4A2A00;font-family:"Baloo 2";font-weight:800;font-size:44px;border-radius:999px;padding:6px 40px}
+.foto{position:relative;margin-top:24px;width:860px;height:540px;flex:none;display:grid;place-items:center}
+.foto::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--alicia)}
+.foto img{position:relative;max-width:600px;max-height:520px;object-fit:contain;filter:drop-shadow(0 30px 24px rgba(91,11,55,.18))}
+.foto:has(#img:not([src$=".png"]))::before{display:none} /* foto real tem fundo próprio: sem o círculo */
+.selo{top:-6px;right:60px;width:210px;height:210px;font-size:60px;transform:rotate(-10deg);z-index:2}
+h1{text-align:center;font-size:92px;margin-top:20px}
+.sub{text-align:center;font-size:40px;font-weight:700;color:var(--dila);margin-top:10px}
 .preco{display:flex;align-items:baseline;gap:18px;margin-top:4px}
 #de{font-size:38px;color:#9a6a80;text-decoration:line-through;font-weight:700}#por{font-size:38px;font-weight:800;color:var(--dila)}
-#preco{font-family:"Baloo 2";font-weight:800;font-size:170px;color:var(--thalyssa);line-height:1}
+#preco{font-family:"Baloo 2";font-weight:800;font-size:150px;color:var(--thalyssa);line-height:1}
 .estoque{font-size:36px;padding:10px 30px;margin-top:6px}
 .cta{margin-top:auto;font-size:56px;padding:26px 56px;box-shadow:0 14px 0 var(--dila)}
-#rodape{margin-top:22px;font-size:30px;text-align:center}
+#rodape{margin-top:18px;font-size:30px;text-align:center}
 </style></head><body>
 <main id="arte">
   <i class="sp" style="--s:70px;left:80px;top:420px"></i><i class="sp" style="--s:40px;right:110px;top:560px;--c:#F0187A"></i><i class="sp" style="--s:56px;left:120px;bottom:420px"></i>

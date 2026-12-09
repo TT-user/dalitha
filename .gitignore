@@ -2,3 +2,6 @@ node_modules
 .vercel
 .env*
 .DS_Store
+
+# vídeos gerados (refaça com npm run reel e o JSON de receita ao lado)
+materiais/artes/*.mp4

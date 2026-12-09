@@ -147,7 +147,10 @@ só lista a skill quando a sessão é aberta nesta pasta.
   Neste notebook roda sem instalar nada: usa o `playwright-core` da pasta da Theatrum (o Node sobe as
   pastas procurando `node_modules`) e o Chrome instalado. Em outra máquina:
   `npm i -D playwright && npx playwright install chromium`, ou `CHROME_PATH`.
-- Artes prontas em `materiais/artes/` (PNG + JSON com o mesmo nome).
+- Reels e vídeo de status a partir das artes de story: `npm run reel -- <saida.mp4> <arte.png>...`
+  (MP4 mudo; a música entra no Instagram). O MP4 fica fora do git (`.gitignore`); a receita vai num JSON.
+- Artes prontas em `materiais/artes/` (PNG + JSON com o mesmo nome). Primeira campanha: Natal, 09/12/2026
+  (seis stories, um Reels e os textos em `2026-12-09-textos-campanha-natal.md`).
 - Imagem do produto: a foto tratada em `shared/fotos/` primeiro; sem ela, o desenho 2D de
   `materiais/desenhos-2d/` (desde 09/12/2026 com fundo transparente, para assentar no fundo da arte; a
   loja não usa esses PNG, ela desenha os produtos sozinha).

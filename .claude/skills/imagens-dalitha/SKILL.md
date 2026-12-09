@@ -43,6 +43,19 @@ Sem o caminho de saída, salva em `materiais/artes/AAAA-MM-DD-<modelo>-<nome-do-
 
 Depois de gerar, **abra o PNG e olhe** (Read na imagem): título em até 2 linhas, nada cortado, preço legível, nada nas zonas seguras do story.
 
+No `story-oferta`, o subtítulo vai em **até ~40 caracteres** (uma linha): com duas, a zona segura aperta. Foto real (WebP ou JPG) entra com moldura branca e cantos arredondados, sem o círculo rosa; desenho PNG transparente entra sobre o círculo.
+
+## Reels e vídeo de status
+O Reels é feito das artes de story já geradas (uma oferta por arte), com abertura e fechamento da marca:
+```bash
+npm run reel -- materiais/artes/2026-12-09-reels-kits-natal.mp4 materiais/artes/2026-12-09-story-*.png --abre "Kits de Natal|Prontos para presentear" --fecha "Quer o seu?|Chama no direct ou no WhatsApp|@oi.dalitha" --tempo 2.5
+```
+- Sai MP4 1080×1920, H.264, 30 qps, **sem áudio**: a música entra no Instagram, que tem biblioteca licenciada. Nunca embutir música de terceiros.
+- Cada arte fica `--tempo` segundos com zoom lento e fusão. Até ~20 s no total; o arquivo precisa ficar abaixo de 16 MB para o status do WhatsApp.
+- Codifica no Chrome (WebCodecs) e monta o MP4 com o `mp4-muxer` (MIT, jsDelivr): precisa de internet.
+- Confira duração e alguns quadros antes de entregar. O MP4 não vai para o git; guarde a receita num JSON com o mesmo nome.
+- CTA do fechamento que sirva nos dois canais ("Chama no direct ou no WhatsApp"): no Reels não existe "responder".
+
 ## Modelo novo
 Copie o modelo mais parecido, mantenha `<main id="arte">` com largura e altura fixas, `base.css` e `arte.js`, e os mesmos ids (`titulo`, `subtitulo`, `preco`, `de`, `por`, `estoque`, `rodape`, `ctaTxt`, `handle`, `faixa`, `selo`, `itens`, `img`). Só cores e fontes da marca (variáveis no `base.css`).
 

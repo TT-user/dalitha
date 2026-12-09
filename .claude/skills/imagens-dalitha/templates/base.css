@@ -21,3 +21,5 @@ h1,.baloo{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.02;lett
 .cta svg{flex:none}
 .rodape{color:var(--dila);font-weight:800}
 .estoque{display:inline-block;background:var(--sun);color:#4A2A00;font-weight:800;border-radius:999px}
+/* foto real (WebP ou JPG, com fundo próprio): cantos arredondados e moldura branca; desenho PNG transparente fica como está */
+#img:not([src$=".png"]){border-radius:44px;border:10px solid #fff;box-shadow:0 0 0 3px var(--alicia)}
