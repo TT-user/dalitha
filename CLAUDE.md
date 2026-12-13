@@ -5,7 +5,7 @@ São **duas aplicações** que usam **o mesmo banco** (Upstash Redis):
 
 | App | Pasta | Quem usa | O que faz |
 |---|---|---|---|
-| **Loja** (catálogo) | `loja/` | clientes | vitrine dos produtos (os 25 do lote e os cadastrados no painel) e dos 8 kits, busca, categorias, sacolinha que monta o pedido no WhatsApp, rodapé com QR do Instagram e, para quem vai saindo, o pop-up com a história da marca (a seção "Nossa história" saiu da página em 13/12/2026, a pedido). Mostra o estoque ao vivo (`GET /api/estoque`). |
+| **Loja** (catálogo) | `loja/` | clientes | vitrine dos produtos (os 25 do lote e os cadastrados no painel) e dos 11 kits, busca, categorias, sacolinha que monta o pedido no WhatsApp, rodapé com QR do Instagram e, para quem vai saindo, o pop-up com a história da marca (a seção "Nossa história" saiu da página em 13/12/2026, a pedido). Mostra o estoque ao vivo (`GET /api/estoque`). |
 | **Painel** (controle) | `painel/` | Matheus + irmã, com senha | resumo, planilha ao vivo (custo × venda × estoque), produtos, kits por sacola, dar baixa, desfazer venda, exportar CSV e, na aba **Entradas**, entrada de mercadoria, ajuste (perda, brinde, contagem errada) e cadastro de produto novo com foto (`/api/painel`). |
 
 **Estoque atual = inicial + entradas − vendas ± ajustes.** A conta é a mesma na loja e no painel
@@ -64,13 +64,14 @@ Rodando os dois juntos, eles dividem o mesmo banco em memória: venda, entrada o
 mudam o estoque da loja. O banco some quando o servidor para.
 
 ## Regras de negócio
-- **Dados**: edite só o `shared/` e rode `npm run sync`. Ids `p1`…`p25` e `k1`…`k8` não podem mudar (as
+- **Dados**: edite só o `shared/` e rode `npm run sync`. Ids `p1`…`p25` e `k1`…`k11` não podem mudar (as
   vendas referenciam esses ids). Produto cadastrado no painel ganha o próximo número (`p26`, `p27`…),
   dado pelo servidor com `HSETNX`; produto nunca é apagado, só sai da loja ("Mostrar na loja"), então
   número nenhum se repete.
 - **Estoque inicial**: lote de 07/12/2026, 317 unidades (`materiais/fornecedor/`). Produto novo começa
   em 0 e o que ele tem vem das entradas (o cadastro já registra a primeira).
-- **Preço de venda**: cenário conservador da planilha do fornecedor (o otimista está no PDF).
+- **Preço de venda**: cenário conservador da planilha do fornecedor (o otimista está no PDF). Exceção: o
+  Lip Fresh (p2) é **R$ 18,00** desde 13/12/2026, o preço da etiqueta da loja (o otimista do PDF); era R$ 15.
 - **Preço de kit (auditoria de 09/12/2026):** o kit **nunca custa mais que os mesmos produtos avulsos**,
   porque a cliente vê os dois preços lado a lado no catálogo. Regra: soma dos avulsos na opção mais
   barata menos R$ 0,10, com a embalagem de brinde (pode ser menos, nunca mais). O `npm run sync` avisa se
@@ -92,6 +93,12 @@ mudam o estoque da loja. O banco some quando o servidor para.
   transparente, **R$ 59,90**. Conta do preço: custo 3 × R$ 8,76 + R$ 2,50 = R$ 28,78, lucro R$ 31,12
   (52%). As três avulsas saem R$ 60 e dão R$ 33,72 de lucro; a R$ 54,90 o kit daria R$ 7,60 a menos que
   vender os frascos separados, e body splash é pouco (8 de cada, e o k6 também usa).
+- **k9 a k11** (13/12/2026, criações da loja fotografadas em 10/12), todos na sacola transparente e com o
+  preço pela regra: **k9 Kit Olhar & Lábios** (rímel Brown + Lip Fresh + lápis batom, R$ 39,90, 44%);
+  **k10 Kit Natalino Perfume & Make** (body splash à escolha + pó banana à escolha + esponja, R$ 39,90,
+  40% a 42%); **k11 Kit Make que Dura** (bruma Max Love à escolha, antioleosidade ou hialurônico + pó
+  banana + lenço, R$ 37,90, 42% a 44%; a etiqueta da foto dizia R$ 49,99, acima dos avulsos). O **k4**
+  passou a ter o sérum à escolha (10 em 1 ou clareador), como na foto de 10/12; preço igual.
 - **Venda** (valor no hash): `{desc, tipo:'p'|'k', ref, q, itens:{p1:2,...}, valor, custo, pg, t}`. O
   servidor recalcula valor e custo e recusa com 409 se faltar estoque.
 - **Movimento**: entrada `{tipo:'entrada', ref, q, custo, obs, desc, t}`; ajuste
@@ -113,12 +120,12 @@ mudam o estoque da loja. O banco some quando o servidor para.
   `p16-1-720.webp`; no catálogo vai a base sem o tamanho (`fotos/p16-1`) e o navegador baixa só o que
   precisa (`srcset`). Na vitrine do celular vão só os de 360 (de 2 a 17 KB cada); o painel só recebe
   os de 360 (o `sync` não copia os de 720 para lá). As 63 fotos de 10/12 tinham 5,3 MB; tratadas, 1,1 MB.
-- **Kit:** 4:3, 800x600, um arquivo só (`fotos/k7.webp`). k3, k7 e k8 têm a foto na sacola e a dos
-  produtos fora dela; k4 tem uma.
+- **Kit:** 4:3, 800x600, um arquivo só (`fotos/k7.webp`). Com foto: k3, k4, k7, k8, k9, k10 e k11, todos
+  com a foto na sacola e a dos produtos fora dela.
 - Com foto: 22 dos 25 produtos (frente e verso; o Lip Fresh em três cores). Sem foto, ainda
   desenhados: #4 Shine Gloss, #5 Golden Magic Gloss e #10 Sérum Hialurônico.
-- Em `materiais/fotos-reais/a-confirmar/` e `2026-12-10/a-confirmar/` ficam as fotos de kits que **não
-  batem com nenhum kit do catálogo** (ver Pendências).
+- Ângulos que sobraram (outra foto na sacola, verso das outras cores do Lip Fresh, lateral do rímel)
+  ficam em `2026-12-10/extras/`.
 
 ## Atendimento e políticas (`/atendimento/`, desde 09/12/2026)
 - O rodapé (`js/rodape.js`) e a página "Compre tranquila" leem os contatos do `js/contato.js`: o que
@@ -208,18 +215,12 @@ só lista a skill quando a sessão é aberta nesta pasta.
 - Antes de entregar uma mudança, teste com `npm run dev:loja` e `npm run dev:painel`.
 
 ## Pendências
-- [ ] **Duas fotos de kit sem kit no catálogo** (`materiais/fotos-reais/a-confirmar/`): body splash
-      morango + pó banana Lady Beauty + esponja Ruby Rose; bruma antioleosidade + lenço Vivai + pó banana
-      vegano, com etiqueta R$ 49,99. Falta saber se são kits novos (nome, preço) ou trocas de k2, k5 ou k6.
 - [ ] **Embalagem dos kits:** todas as fotos mostram sacola transparente com alça, laço vermelho e papel
-      de Natal; o catálogo ainda diz celofane, kraft, caixa VIP ou sem embalagem nos k1 a k7. Confirmar a
+      de Natal; o catálogo ainda diz celofane, kraft, caixa VIP ou sem embalagem nos k1 a k7 (os k8 a k11 já estão como `pvc`). Confirmar a
       embalagem real de cada um e o custo da sacola transparente (hoje R$ 2,50 estimado no `pvc`).
 - [ ] Fotos de k1, k2, k5 e k6 e dos produtos #4 Shine Gloss, #5 Golden Magic Gloss e #10 Sérum
       Hialurônico.
-- [ ] **Preço do Lip Fresh:** a etiqueta na foto de 10/12 diz R$ 18,00 e o catálogo, R$ 15,00 (o cenário
-      otimista do fornecedor é 18). O lápis batom está "9,99 cd" na etiqueta e R$ 10,00 no catálogo.
-- [ ] Kits fotografados em 10/12 que não estão no catálogo: rímel + Lip Fresh + lápis batom; e o
-      Skincare 3 Passos com o Sérum Clareador no lugar do 10 em 1.
+- [ ] O lápis batom está "9,99 cd" na etiqueta da loja e R$ 10,00 no catálogo.
 - [ ] Número do WhatsApp da loja, @ do TikTok, link do grupo, cidade e horário → `loja/js/contato.js`
       (o Instagram já está). QR codes, botões e a página de atendimento se ajustam sozinhos.
 - [ ] Confirmar as escolhas da loja na política de trocas (ver "Atendimento e políticas").
