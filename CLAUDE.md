@@ -105,12 +105,20 @@ mudam o estoque da loja. O banco some quando o servidor para.
 - **Senha do painel**: variável `PAINEL_SENHA` (o navegador manda no cabeçalho `x-senha` e guarda no localStorage). O valor fica fora do git: no .env.local desta pasta e na Vercel.
 
 ## Fotos reais
-- Originais em `materiais/fotos-reais/` (`p01.jpg`…, `k1.jpg`…, ver o `LEIA-ME.md` de lá); a versão
-  tratada vai para `shared/fotos/` e entra no catálogo pelo campo `foto` (ex.: `foto:'fotos/k3.webp'`).
-- Kits com foto desde 09/12/2026: **k3, k4, k7 e k8** (fotos de 08/12, recortadas em 4:3 pegando laço e
-  produtos). Os outros continuam desenhados.
-- Em `materiais/fotos-reais/a-confirmar/` estão duas fotos de kits que **não batem com nenhum kit do
-  catálogo** (ver Pendências).
+- Originais em `materiais/fotos-reais/` (as de 10/12/2026 em `2026-12-10/`, com o nome do que mostram:
+  `p16-frente.jpg`, `p16-verso.jpg`...). A versão tratada vai para `shared/fotos/` e entra no catálogo
+  pelo campo `fotos` (lista; a 1ª é a principal, as outras viram miniaturas no detalhe).
+- **Produto:** quadrado, com o produto inteiro e os lados completados pela própria foto desfocada
+  (as fotos são em pé e os sprays ocupam a altura toda). Dois tamanhos, `p16-1-360.webp` e
+  `p16-1-720.webp`; no catálogo vai a base sem o tamanho (`fotos/p16-1`) e o navegador baixa só o que
+  precisa (`srcset`). Na vitrine do celular vão só os de 360 (de 2 a 17 KB cada); o painel só recebe
+  os de 360 (o `sync` não copia os de 720 para lá). As 63 fotos de 10/12 tinham 5,3 MB; tratadas, 1,1 MB.
+- **Kit:** 4:3, 800x600, um arquivo só (`fotos/k7.webp`). k3, k7 e k8 têm a foto na sacola e a dos
+  produtos fora dela; k4 tem uma.
+- Com foto: 22 dos 25 produtos (frente e verso; o Lip Fresh em três cores). Sem foto, ainda
+  desenhados: #4 Shine Gloss, #5 Golden Magic Gloss e #10 Sérum Hialurônico.
+- Em `materiais/fotos-reais/a-confirmar/` e `2026-12-10/a-confirmar/` ficam as fotos de kits que **não
+  batem com nenhum kit do catálogo** (ver Pendências).
 
 ## Atendimento e políticas (`/atendimento/`, desde 09/12/2026)
 - O rodapé (`js/rodape.js`) e a página "Compre tranquila" leem os contatos do `js/contato.js`: o que
@@ -206,7 +214,12 @@ só lista a skill quando a sessão é aberta nesta pasta.
 - [ ] **Embalagem dos kits:** todas as fotos mostram sacola transparente com alça, laço vermelho e papel
       de Natal; o catálogo ainda diz celofane, kraft, caixa VIP ou sem embalagem nos k1 a k7. Confirmar a
       embalagem real de cada um e o custo da sacola transparente (hoje R$ 2,50 estimado no `pvc`).
-- [ ] Fotos de k1, k2, k5 e k6 e dos 25 produtos.
+- [ ] Fotos de k1, k2, k5 e k6 e dos produtos #4 Shine Gloss, #5 Golden Magic Gloss e #10 Sérum
+      Hialurônico.
+- [ ] **Preço do Lip Fresh:** a etiqueta na foto de 10/12 diz R$ 18,00 e o catálogo, R$ 15,00 (o cenário
+      otimista do fornecedor é 18). O lápis batom está "9,99 cd" na etiqueta e R$ 10,00 no catálogo.
+- [ ] Kits fotografados em 10/12 que não estão no catálogo: rímel + Lip Fresh + lápis batom; e o
+      Skincare 3 Passos com o Sérum Clareador no lugar do 10 em 1.
 - [ ] Número do WhatsApp da loja, @ do TikTok, link do grupo, cidade e horário → `loja/js/contato.js`
       (o Instagram já está). QR codes, botões e a página de atendimento se ajustam sozinhos.
 - [ ] Confirmar as escolhas da loja na política de trocas (ver "Atendimento e políticas").

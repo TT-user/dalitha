@@ -21,8 +21,12 @@ for (const destino of ['loja', 'painel']) {
   const fotos = path.join(raiz, 'shared', 'fotos');
   if (fs.existsSync(fotos)) {
     fs.rmSync(path.join(raiz, destino, 'fotos'), { recursive: true, force: true }); // foto apagada em shared some daqui também
-    fs.cpSync(fotos, path.join(raiz, destino, 'fotos'), { recursive: true });
-    console.log(`ok → ${destino}/fotos/ (${fs.readdirSync(fotos).length} arquivos)`);
+    // o painel só mostra miniatura: leva a de 360 px dos produtos e as dos kits, não a de 720
+    const serve = destino === 'painel' ? (f) => !/-720\.webp$/.test(f) : () => true;
+    fs.mkdirSync(path.join(raiz, destino, 'fotos'), { recursive: true });
+    const lista = fs.readdirSync(fotos).filter(serve);
+    for (const f of lista) fs.copyFileSync(path.join(fotos, f), path.join(raiz, destino, 'fotos', f));
+    console.log(`ok → ${destino}/fotos/ (${lista.length} arquivos)`);
   }
 }
 

@@ -18,7 +18,7 @@ Toda arte sai daqui: mesma cara, uma persona por arte, verdade nos preços e no 
 ## Dados verdadeiros
 - Preço, nome e fabricante: `shared/catalogo-dados.js` (fonte única do catálogo).
 - Estoque: painel (`https://dalitha-loja.vercel.app/api/estoque` mostra o que foi vendido e o que entrou). Se não der para conferir hoje, **não** coloque número de unidades; use "Monte já o seu", "Novidade", ou deixe vazio.
-- Imagem do produto, nesta ordem: a foto real já tratada em `shared/fotos/` (kits k3, k4, k7 e k8 em 09/12/2026, 800×600); senão o original em `materiais/fotos-reais/`; senão o desenho 2D em `materiais/desenhos-2d/produtos/` ou `kits/` (PNG com fundo transparente). O k8 (Kit Natalino Trio Perfumado) não tem desenho: use a foto `shared/fotos/k8.webp`. Nunca produto inventado por IA.
+- Imagem do produto, nesta ordem: a foto real já tratada em `shared/fotos/` (produto: `p22-1-720.webp`, quadrada, a frente; 22 dos 25 produtos desde 10/12/2026. Kit: `k7.webp`, 800×600; k3, k4, k7 e k8); senão o original em `materiais/fotos-reais/`; senão o desenho 2D em `materiais/desenhos-2d/produtos/` ou `kits/` (PNG com fundo transparente). O k8 (Kit Natalino Trio Perfumado) não tem desenho: use a foto `shared/fotos/k8.webp`. Nunca produto inventado por IA.
 - Instagram da loja: `@lojadalitha` (campo `handle`; os contatos ficam em `loja/js/contato.js`). Loja no ar: `dalitha-loja.vercel.app`.
 
 ## Gerar o PNG

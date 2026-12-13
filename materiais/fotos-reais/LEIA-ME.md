@@ -22,3 +22,4 @@ Depois é só usar o prompt `prompts/02-fotos-reais.md` no Claude Code.
 - `k8.jpg`: o trio de body splash, que virou o k8 (Kit Natalino Trio Perfumado).
 - `a-confirmar/`: dois kits fotografados que não batem com nenhum kit do catálogo. Ficam aqui até
   decidir se são kits novos ou trocas (ver Pendências no `CLAUDE.md`).
+- `2026-12-10/`: 22 produtos (frente, verso e as cores do Lip Fresh) e mais fotos dos kits k3, k7 e k8, já na loja; o que não virou produto está em `2026-12-10/a-confirmar/`.

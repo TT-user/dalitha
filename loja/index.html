@@ -178,6 +178,10 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}:focus-visible{
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--blush);color:var(--pink);font-size:22px;font-weight:800}
 .sa{width:min(240px,62%);margin:0 auto 6px;display:block}.sa svg{width:100%;height:auto;display:block}
 .sa img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:20px}
+.gal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:2px 0 10px}
+.gb{width:56px;height:56px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--blush);box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.gb[aria-pressed=true]{box-shadow:0 0 0 3px var(--pink)}
+.gb img{width:100%;height:100%;object-fit:cover;display:block}
 .sk{width:100%;border-radius:20px;background:var(--blush);overflow:hidden}.sk svg{display:block;width:100%;height:auto}
 .sheet h2{font-size:28px;margin-top:4px;padding-right:44px}.sheet .mt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .sheet .mt span{font-size:13px;font-weight:800;background:var(--card);border-radius:999px;padding:2px 10px;box-shadow:inset 0 0 0 2px var(--line)}
@@ -320,7 +324,15 @@ const artSvg = p => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="6
 const nest = (p,x,y,s) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 120 120">${body(p.art,p.cor,p.o)}</svg>`;
 // Foto quando tem (produto cadastrado no painel com foto), desenho 2D quando não tem.
 const fotoUrl = p => typeof p.foto==='string' ? p.foto : p.foto ? `/api/foto?id=${p.id}&v=${p.foto}` : '';
-const pic = p => fotoUrl(p) ? `<img src="${fotoUrl(p)}" alt="" loading="lazy" decoding="async">` : artSvg(p);
+// Fotos reais do catálogo (`fotos`, a 1ª é a principal). Produto: base sem tamanho (fotos/p16-1 → -360.webp e
+// -720.webp, e o navegador baixa só a que precisa); kit: o .webp inteiro (800x600).
+const TAM = {card:'(min-width:1100px) 280px, (min-width:700px) 30vw, 46vw', det:'(min-width:700px) 240px, 62vw', mini:'56px', galeria:'56px'};
+const imgDe = (b, tam, alt='') => /\.webp$/.test(b)
+ ? `<img src="${b}" alt="${alt}" width="800" height="600" loading="lazy" decoding="async">`
+ : `<img src="${b}-360.webp" srcset="${b}-360.webp 360w, ${b}-720.webp 720w" sizes="${tam}" alt="${alt}" width="720" height="720" loading="lazy" decoding="async">`;
+const pic = (p, tam=TAM.card) => p.fotos ? imgDe(p.fotos[0], tam) : fotoUrl(p) ? `<img src="${fotoUrl(p)}" alt="" loading="lazy" decoding="async">` : artSvg(p);
+// Miniaturas embaixo da foto grande, quando há mais de uma (frente, verso, outras cores).
+const galeria = lista => lista && lista.length>1 ? `<div class="gal" role="group" aria-label="Fotos">${lista.map((b,i)=>`<button class="gb" type="button" data-fg="${i}" aria-pressed="${i===0}" aria-label="Foto ${i+1} de ${lista.length}">${imgDe(b,TAM.galeria)}</button>`).join('')}</div>` : '';
 function kitSvg(k){
  const items = k.slots.map(s=>PM[s[1][0]]), n = items.length;
  const s = n<=2?56:n===3?46:38, step = s*.78, x0 = 80-(step*(n-1)+s)/2;
@@ -334,7 +346,7 @@ function kitSvg(k){
  return `<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#fff4f8"/>${spark(20,22,6,'#f2b23a')}${spark(142,26,4,'#ffffff')}${spark(146,96,5,'#f2b23a')}${g}</svg>`;
 }
 // Kit com foto real (campo `foto` no catálogo) mostra a foto; sem ela, o desenho.
-const kitPic = (k,alt) => k.foto ? `<img src="${k.foto}" alt="${alt?'Foto do '+esc(k.nome):''}" width="800" height="600" loading="lazy" decoding="async">` : kitSvg(k);
+const kitPic = (k,alt) => k.fotos ? imgDe(k.fotos[0], TAM.card, alt?'Foto do '+esc(k.nome):'') : kitSvg(k);
 $('#scene').innerHTML = `<svg viewBox="0 0 380 236" role="img" aria-label="Prateleira rosa com body splash, sérum, gloss e pó banana desenhados"><path d="M48 236V128a142 142 0 0 1 284 0v108z" fill="#fff4f8" stroke="#ffc6dd" stroke-width="3"/><path d="M76 236V134a114 114 0 0 1 228 0v102z" fill="#ffffff" stroke="#ffc6dd" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><svg x="160" y="6" width="60" height="65" viewBox="0 -18 100 108"><path d="M35 6 39-9 45.5-1 50-14 54.5-1 61-9 65 6Z" fill="#F2B23A"/><circle cx="39" cy="-9" r="2.6" fill="#fff" stroke="#E0A020" stroke-width="1.2"/><circle cx="50" cy="-14" r="3" fill="#fff" stroke="#E0A020" stroke-width="1.2"/><circle cx="61" cy="-9" r="2.6" fill="#fff" stroke="#E0A020" stroke-width="1.2"/><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 21C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#B0245F"/><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 21C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#F0187A" transform="translate(50 47) scale(.68) translate(-50 -47)"/><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 21C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#FFC6DD" transform="translate(50 50) scale(.38) translate(-50 -50)"/><path d="M20 22c3-6 9-8 14-6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg>${spark(40,70,9,'#f2b23a')}${spark(346,60,7,'#fff')}${spark(330,150,8,'#f2b23a')}${spark(28,170,6,'#fff')}<rect x="22" y="190" width="336" height="16" rx="8" fill="#f0187a"/><rect x="34" y="206" width="312" height="10" rx="5" fill="#b8105d" opacity=".5"/>${nest(PM.p22,26,98,108)}${nest(PM.p11,118,116,88)}${nest(PM.p3,186,108,96)}${nest(PM.p6,254,126,78)}${nest(PM.p1,302,128,74)}</svg>`;
 
 /* ===== Catálogo ===== */
@@ -366,17 +378,17 @@ let sheetCtx = null;
 function openProduct(id){
  const p=PM[id], a=avail(id), [c,t]=stockTxt(a);
  sheetCtx={kind:'p',id,q:a?1:0,max:a};
- openSheet(`<div class="sa">${pic(p)}</div><span class="num" style="position:static">#${p.n}</span><h2 id="shT">${p.nome}</h2><p class="small">${p.marca} · ${CATS[p.cat]}</p><div class="mt">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div><span class="bp">${brl(p.preco)}</span> <span class="st ${c}">${t}</span><p style="margin-top:8px">${p.d}</p>${p.uso?`<p class="small"><b>Como usar:</b> ${p.uso}</p>`:''}${a?qtyHtml(1,a):''}<div class="acts"><button class="pill" type="button" data-add ${a?'':'disabled'}>${a?'Pôr na sacolinha':'Esgotado'}</button></div>`);
+ openSheet(`<div class="sa">${pic(p,TAM.det)}</div>${galeria(p.fotos)}<span class="num" style="position:static">#${p.n}</span><h2 id="shT">${p.nome}</h2><p class="small">${p.marca} · ${CATS[p.cat]}</p><div class="mt">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div><span class="bp">${brl(p.preco)}</span> <span class="st ${c}">${t}</span><p style="margin-top:8px">${p.d}</p>${p.uso?`<p class="small"><b>Como usar:</b> ${p.uso}</p>`:''}${a?qtyHtml(1,a):''}<div class="acts"><button class="pill" type="button" data-add ${a?'':'disabled'}>${a?'Pôr na sacolinha':'Esgotado'}</button></div>`);
 }
 function optsHtml(k,sel){ return k.slots.map((s,i)=> s[1].length>1 ? `<div class="opt"><b>${s[0]}</b><div class="chips">${s[1].map(id=>`<button class="chip" type="button" data-o="${i}" data-v="${id}" aria-pressed="${sel[i]===id}" ${avail(id)?'':'disabled'}>${PM[id].curto||PM[id].nome}${avail(id)?'':' (esgotado)'}</button>`).join('')}</div></div>` : '').join(''); }
 function kitLimit(k,sel){ return Math.min(...sel.map(id=>avail(id))); }
 function openKit(k){
  const sel=k.slots.map(bestOpt), max=kitLimit(k,sel);
  sheetCtx={kind:'k',id:k.id,q:max?1:0,max,sel};
- openSheet(`<div class="sk">${kitPic(k,true)}</div><h2 id="shT" style="margin-top:10px">${k.nome}</h2><div class="mt"><span>${k.oc==='Natal'?'Especial de Natal':'Dia a dia'}</span>${k.emb?`<span>${EMB[k.emb].nome}</span>`:''}</div><span class="bp">${brl(k.preco)}</span><p style="margin-top:6px">${k.d}</p><p class="small" style="margin-top:6px"><b>Vem no kit:</b> ${k.slots.map(s=>s[0]).join(' + ')}${k.emb?` · embalagem: ${EMB[k.emb].det}`:''}.</p><div id="kopts">${optsHtml(k,sel)}</div><div id="kq">${max?qtyHtml(1,max):'<p class="st out" style="margin-top:10px">Esgotado nessa combinação</p>'}</div><div class="acts"><button class="pill" type="button" data-add ${max?'':'disabled'}>Pôr na sacolinha</button></div>`);
+ openSheet(`<div class="sk">${kitPic(k,true)}</div>${galeria(k.fotos)}<h2 id="shT" style="margin-top:10px">${k.nome}</h2><div class="mt"><span>${k.oc==='Natal'?'Especial de Natal':'Dia a dia'}</span>${k.emb?`<span>${EMB[k.emb].nome}</span>`:''}</div><span class="bp">${brl(k.preco)}</span><p style="margin-top:6px">${k.d}</p><p class="small" style="margin-top:6px"><b>Vem no kit:</b> ${k.slots.map(s=>s[0]).join(' + ')}${k.emb?` · embalagem: ${EMB[k.emb].det}`:''}.</p><div id="kopts">${optsHtml(k,sel)}</div><div id="kq">${max?qtyHtml(1,max):'<p class="st out" style="margin-top:10px">Esgotado nessa combinação</p>'}</div><div class="acts"><button class="pill" type="button" data-add ${max?'':'disabled'}>Pôr na sacolinha</button></div>`);
 }
 const cartKey = i => i.id+(i.sel?':'+i.sel.join(','):'');
-function cartLine(i){ if(PM[i.id]){const p=PM[i.id];return{nome:`#${p.n} ${p.nome}`,sub:p.marca,preco:p.preco,art:pic(p),max:avail(p.id)};} const k=KM[i.id]; const ch=(i.sel||[]).map((id,j)=>k.slots[j][1].length>1?PM[id].curto:null).filter(Boolean); return{nome:k.nome,sub:ch.join(' · ')||k.oc,preco:k.preco,art:kitPic(k),max:i.sel?kitLimit(k,i.sel):kitMax(k)}; }
+function cartLine(i){ if(PM[i.id]){const p=PM[i.id];return{nome:`#${p.n} ${p.nome}`,sub:p.marca,preco:p.preco,art:pic(p,TAM.mini),max:avail(p.id)};} const k=KM[i.id]; const ch=(i.sel||[]).map((id,j)=>k.slots[j][1].length>1?PM[id].curto:null).filter(Boolean); return{nome:k.nome,sub:ch.join(' · ')||k.oc,preco:k.preco,art:kitPic(k),max:i.sel?kitLimit(k,i.sel):kitMax(k)}; }
 function cartMsg(){ const ls=cart.map(i=>{const l=cartLine(i);return `• ${i.q}× ${l.nome}${PM[i.id]?'':' ('+l.sub+')'} — ${brl(l.preco*i.q)}`;}); return unesc(`Oi! Quero fazer um pedido pelo catálogo da Dalitha:\n${ls.join('\n')}\nTotal: ${brl(cartTotal())}`); }
 const cartTotal = () => cart.reduce((t,i)=>t+cartLine(i).preco*i.q,0);
 function openCart(){
@@ -393,6 +405,10 @@ document.addEventListener('click', e=>{
  const d=t.dataset;
  if('close' in d){ closeSheet(); return; }
  if(d.c){ cat=d.c; document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat)); renderCat(); return; }
+ if(d.fg!==undefined && sheetCtx && (sheetCtx.kind==='p'||sheetCtx.kind==='k')){ // troca a foto grande pela miniatura tocada
+  const it = sheetCtx.kind==='p' ? PM[sheetCtx.id] : KM[sheetCtx.id], b = it.fotos[+d.fg], alvo = $('#shc .sa, #shc .sk');
+  if(b && alvo) alvo.innerHTML = imgDe(b, sheetCtx.kind==='p'?TAM.det:TAM.card, 'Foto '+(+d.fg+1)+' de '+esc(unesc(it.nome)));
+  t.parentElement.querySelectorAll('.gb').forEach(x=>x.setAttribute('aria-pressed', x===t)); return; }
  if(d.p){ openProduct(d.p); return; }
  if(d.k){ openKit(KM[d.k]); return; }
  if(t.id==='openCart'){ openCart(); return; }
