@@ -5,7 +5,7 @@ São **duas aplicações** que usam **o mesmo banco** (Upstash Redis):
 
 | App | Pasta | Quem usa | O que faz |
 |---|---|---|---|
-| **Loja** (catálogo) | `loja/` | clientes | vitrine dos produtos (os 25 do lote e os cadastrados no painel) e dos 8 kits, busca, categorias, sacolinha que monta o pedido no WhatsApp, história da marca, rodapé com QR codes. Mostra o estoque ao vivo (`GET /api/estoque`). |
+| **Loja** (catálogo) | `loja/` | clientes | vitrine dos produtos (os 25 do lote e os cadastrados no painel) e dos 8 kits, busca, categorias, sacolinha que monta o pedido no WhatsApp, rodapé com QR do Instagram e, para quem vai saindo, o pop-up com a história da marca (a seção "Nossa história" saiu da página em 13/12/2026, a pedido). Mostra o estoque ao vivo (`GET /api/estoque`). |
 | **Painel** (controle) | `painel/` | Matheus + irmã, com senha | resumo, planilha ao vivo (custo × venda × estoque), produtos, kits por sacola, dar baixa, desfazer venda, exportar CSV e, na aba **Entradas**, entrada de mercadoria, ajuste (perda, brinde, contagem errada) e cadastro de produto novo com foto (`/api/painel`). |
 
 **Estoque atual = inicial + entradas − vendas ± ajustes.** A conta é a mesma na loja e no painel

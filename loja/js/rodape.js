@@ -68,7 +68,6 @@ export function montarRodape(el, nota = '') {
       <ul>
         <li><a href="/#vitrine" data-c="all">Vitrine</a></li>
         <li><a href="/#kits" data-c="kits">Kits de presente</a></li>
-        <li><a href="/#nossa-historia">Nossa história</a></li>
         <li><a href="${A}#contato">Fale com a gente</a></li>
       </ul>
     </nav>
