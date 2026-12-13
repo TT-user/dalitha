@@ -1,14 +1,14 @@
 // /api/painel — área da equipe (precisa do cabeçalho x-senha = PAINEL_SENHA).
-// GET: custos + vendas + entradas e ajustes + produtos cadastrados no painel.
+// GET: custos + vendas + entradas e ajustes + produtos cadastrados no painel + lista de e-mails.
 // POST {acao}: 'venda' (padrão: dá baixa) · 'entrada' (chegou mercadoria) · 'ajuste' (perda, brinde, contagem)
 //              · 'produto' (cadastra produto novo) · 'editar' (muda um produto cadastrado no painel).
-// DELETE ?id=: desfaz uma venda · DELETE ?mov=: desfaz uma entrada ou um ajuste.
+// DELETE ?id=: desfaz uma venda · DELETE ?mov=: desfaz uma entrada ou um ajuste · DELETE ?email=: tira da lista.
 // Os custos ficam só aqui no servidor e no painel: nunca vão para a loja.
 import crypto from 'node:crypto';
 import { P, K } from '../catalogo-dados.js';
 import {
-  configurado, redis, listarVendas, listarMovimentos, listarNovos, catalogo, vendidos, movidos, estoque,
-  CHAVE_VENDAS, CHAVE_MOVS, CHAVE_PRODUTOS, CHAVE_CUSTOS, CHAVE_FOTOS,
+  configurado, redis, listarVendas, listarMovimentos, listarNovos, listarEmails, catalogo, vendidos, movidos, estoque,
+  CHAVE_VENDAS, CHAVE_MOVS, CHAVE_PRODUTOS, CHAVE_CUSTOS, CHAVE_FOTOS, CHAVE_EMAILS,
 } from './_db.js';
 
 // Custo real por unidade (atacado + frete rateado), da planilha de 07/12/2026. É o custo de partida:
@@ -74,8 +74,8 @@ function custoMedio(PM, custosNovos, vendas, movs) {
 }
 
 async function estado() {
-  const [vendas, movs, novos, cn] = await Promise.all([
-    listarVendas(), listarMovimentos(), listarNovos(), redis('HGETALL', CHAVE_CUSTOS),
+  const [vendas, movs, novos, cn, emails] = await Promise.all([
+    listarVendas(), listarMovimentos(), listarNovos(), redis('HGETALL', CHAVE_CUSTOS), listarEmails(),
   ]);
   const custosNovos = {};
   for (let i = 0; i < (cn || []).length; i += 2) {
@@ -92,6 +92,7 @@ async function estado() {
     resposta: {
       custos: { p: med, emb: CUSTOS.emb, invest: r2(CUSTOS.invest + entrou), lote: CUSTOS.invest },
       vendas, vend, movs, mov, ent, novos: lista.filter((p) => p.novo),
+      emails: emails.map((e) => ({ email: e.id, t: Number(e.t) || 0, origem: e.origem || '' })).sort((a, b) => b.t - a.t),
     },
   };
 }
@@ -246,6 +247,12 @@ export default async function handler(req, res) {
     }
     if (req.method === 'DELETE') {
       const q = req.query || {};
+      if (q.email !== undefined) { // quem pediu para sair da lista
+        const email = String(q.email).trim().toLowerCase();
+        if (!email || email.length > 200) return res.status(400).json({ erro: 'E-mail inválido.' });
+        await redis('HDEL', CHAVE_EMAILS, email);
+        return res.status(200).json((await estado()).resposta);
+      }
       if (q.mov !== undefined) {
         const id = String(q.mov);
         if (!/^[\w-]{8,64}$/.test(id)) return res.status(400).json({ erro: 'Lançamento inválido.' });

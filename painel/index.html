@@ -241,6 +241,7 @@ const KM = Object.fromEntries(K.map(k=>[k.id,k]));
 /* ===== Estado ===== */
 let PL = P.slice();               // produtos do lote + os cadastrados aqui no painel
 let mov = {}, ent = {}, movs = []; // saldo de entradas ± ajustes, unidades que entraram, histórico
+let emails = [], undoE = null, emAberta = false; // lista de e-mails do pop-up da loja
 let sold = {}, src = 'base';
 let cost = null, vendas = [], vFresh = false, staff = false, checked = false;
 let senha = ''; try { senha = localStorage.getItem('dalitha-senha') || ''; } catch(e) {}
@@ -354,6 +355,7 @@ function renderCtl(){
   <div class="kpi"><span>Peças em estoque</span><b>${emEst}</b><small>${pc} vendidas · ${brl(valEst)} a vender</small></div></div>
   <div class="box"><h3>Acabando</h3>${low.length?`<ul>${low.map(p=>`<li><span>#${p.n} ${p.nome}</span><b class="${avail(p.id)?'neg':''}">${avail(p.id)?avail(p.id)+' un.':'esgotado'}</b></li>`).join('')}</ul>`:'<p class="small">Nenhum produto com 3 unidades ou menos.</p>'}</div>
   <div class="box"><h3>Mais vendidos</h3>${top.length?`<ul>${top.map(p=>`<li><span>#${p.n} ${p.nome}</span><b>${sold[p.id]} un.</b></li>`).join('')}</ul>`:'<p class="small">Assim que sair a primeira venda, o ranking aparece aqui.</p>'}</div>
+  ${emailsHtml()}
   <div class="acts"><button class="pill" type="button" data-tab="produtos">Dar baixa num produto</button><button class="pill ghost" type="button" data-tab="kits">Vender um kit</button><button class="pill ghost" type="button" data-nent="">Chegou mercadoria</button></div>`;
  } else if(tab==='planilha'){
   B.innerHTML = planilhaHtml();
@@ -392,6 +394,27 @@ function planilhaHtml(){
  <h3 style="font-size:22px;margin:22px 0 8px">Kits</h3>
  <div class="tbl"><table class="ptab" style="min-width:600px"><thead><tr><th style="padding:10px">Kit</th><th class="nr" style="padding:10px">Pode montar</th><th class="nr" style="padding:10px">Custo</th><th class="nr" style="padding:10px">Venda</th><th class="nr" style="padding:10px">Lucro</th><th class="nr" style="padding:10px">Ação</th></tr></thead><tbody>${kr}</tbody></table></div>`;
 }
+/* ===== Lista de e-mails (pop-up de saída da loja) ===== */
+const dataBr = t => t ? new Date(t).toLocaleDateString('pt-BR') : '';
+function emailsHtml(){
+ if(!emails.length) return '<div class="box"><h3>Lista de e-mails</h3><p class="small">Ninguém ainda. Quem deixar o e-mail no pop-up da loja aparece aqui.</p></div>';
+ return `<div class="box"><h3>Lista de e-mails</h3><p class="small">${emails.length} ${emails.length===1?'pessoa pediu':'pessoas pediram'} para receber novidades pelo pop-up da loja. Mande só novidade e achadinho, e tire da lista quem pedir.</p>
+ <div class="acts" style="grid-template-columns:1fr 1fr;margin-top:10px"><button class="pill ghost" type="button" data-em-copy>Copiar e-mails</button><button class="pill ghost" type="button" data-em-csv>Baixar CSV</button></div>
+ <details id="emLista" style="margin-top:8px" ${emAberta?'open':''}><summary style="min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer">Ver a lista</summary><ul>${emails.map(e=>`<li><span style="overflow-wrap:anywhere">${esc(e.email)}<br><small class="small">desde ${dataBr(e.t)}</small></span>${undoE===e.email?`<span><button class="undo" type="button" data-em-ok="${esc(e.email)}">Sim, tirar</button> <button class="undo" type="button" data-em-x style="color:var(--soft)">Não</button></span>`:`<button class="undo" type="button" data-em-del="${esc(e.email)}">Tirar da lista</button>`}</li>`).join('')}</ul></details></div>`;
+}
+function exportarEmails(kind){
+ if(kind==='copy'){ navigator.clipboard.writeText(emails.map(e=>e.email).join(', ')).then(()=>toast('E-mails copiados! Cole no campo "Para" ou "Cco".'),()=>toast('Não deu para copiar neste aparelho.')); return; }
+ const q=v=>{ const t=String(v??''); return /[",;\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
+ const csv=['E-mail;Desde;Origem',...emails.map(e=>[e.email,dataBr(e.t),e.origem].map(q).join(';'))].join('\n');
+ const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a'); const d=new Date();
+ a.href=URL.createObjectURL(blob); a.download=`dalitha-emails-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+async function tirarEmail(em){
+ try{ applyPainel(await api('/api/painel?email='+encodeURIComponent(em),{method:'DELETE'})); undoE=null; toast('E-mail tirado da lista.'); renderAll(); }
+ catch(e){ undoE=null; toast(e.message); renderCtl(); }
+}
+document.addEventListener('toggle', e=>{ if(e.target.id==='emLista') emAberta=e.target.open; }, true);
+
 /* ===== Entradas de mercadoria, ajustes e produtos novos ===== */
 const MOT = {perda:'Perda', brinde:'Brinde', contagem:'Contagem errada'};
 const ARTE_CAT = {make:'gloss', skin:'serum', corpo:'splash', acess:'esponja'}; // o mesmo desenho que o servidor escolhe
@@ -585,6 +608,7 @@ function applyPainel(j,avisar){
  const nm=Array.isArray(j.movs)?j.movs:[];
  if(avisar && vFresh){ const antes=new Set(movs.map(m=>m.id)); for(const m of nm) if(!antes.has(m.id)){ if(PM[m.ref]) flash[m.ref]=Date.now(); toast((m.tipo==='entrada'?'Entrada: ':'Ajuste: ')+String(m.desc||'').slice(0,80)); } }
  movs=nm; mov=objNum(j.mov); ent=objNum(j.ent);
+ emails=(Array.isArray(j.emails)?j.emails:[]).filter(e=>e&&typeof e.email==='string');
  const novas=Array.isArray(j.vendas)?j.vendas:[];
  if(avisar && vFresh){
   const antes=new Map(vendas.map(v=>[v.id,v])), agora=new Map(novas.map(v=>[v.id,v]));
@@ -604,7 +628,7 @@ async function confirmSale(btn){
 async function undoSale(id){
  lastUndo=id; try{ applyPainel(await api('/api/painel?id='+encodeURIComponent(id),{method:'DELETE'})); undoId=null; toast('Venda desfeita. As peças voltaram ao estoque.'); renderAll(); }catch(e){ toast(e.message); }
 }
-function sair(){ senha=''; try{ localStorage.removeItem('dalitha-senha'); }catch(e){} staff=false; cost=null; vendas=[]; sold={}; movs=[]; mov={}; ent={}; aplicarNovos([]); vFresh=false; if(!$('#sheet').hidden) closeSheet(); renderAll(); }
+function sair(){ senha=''; try{ localStorage.removeItem('dalitha-senha'); }catch(e){} staff=false; cost=null; vendas=[]; sold={}; movs=[]; mov={}; ent={}; emails=[]; aplicarNovos([]); vFresh=false; if(!$('#sheet').hidden) closeSheet(); renderAll(); }
 function vendasTabela(sep){
  const q=v=>{ const t=String(v??''); return /[",;\t\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
  const head=['Data','Hora','Venda','Tipo','Pagamento','Valor','Custo','Lucro','Itens'];
@@ -628,6 +652,11 @@ document.addEventListener('click', e=>{
  if('nprod' in d){ openProduto(); return; }
  if(d.ed){ openProduto(d.ed); return; }
  if('semfoto' in d && sheetCtx && sheetCtx.kind==='prod'){ sheetCtx.semFoto=true; sheetCtx.foto=null; const f=$('#fProd'); $('#fPrev').innerHTML=desenhoCat(f&&f.cat.value); $('#fFotoTx').textContent='A foto sai quando você salvar.'; return; }
+ if('emCopy' in d){ exportarEmails('copy'); return; }
+ if('emCsv' in d){ exportarEmails('csv'); return; }
+ if(d.emDel){ undoE=d.emDel; renderCtl(); return; }
+ if('emX' in d){ undoE=null; renderCtl(); return; }
+ if(d.emOk){ tirarEmail(d.emOk); return; }
  if(d.um){ undoM=d.um; renderCtl(); return; }
  if('umx' in d){ undoM=null; renderCtl(); return; }
  if(d.umok){ undoMov(d.umok); return; }

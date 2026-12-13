@@ -18,6 +18,7 @@ São **duas aplicações** que usam **o mesmo banco** (Upstash Redis):
 | `dalitha:produtos` | produtos cadastrados no painel, **sem custo** | loja e painel |
 | `dalitha:custos` | custo de cadastro dos produtos novos | **só o painel** |
 | `dalitha:fotos` | foto de cada produto novo (data URL, até ~290 KB) | `/api/foto` |
+| `dalitha:emails` | lista de e-mails do pop-up da loja (campo = e-mail; data, origem e consentimento) | **só o painel** (a loja só grava, por `POST /api/contato`) |
 
 ## Onde mora
 - **Pasta:** `Desktop/Theatrum/interno/clientes/dalitha/` (desde 09/12/2026). O git da Theatrum ignora
@@ -123,6 +124,25 @@ mudam o estoque da loja. O banco some quando o servidor para.
   pedido, apagados se ele pedir. Mudou a política? Mude o texto na seção `#trocas` da página.
 - O aviso contra golpe (`#pagamento`) diz que a loja só combina pagamento pelo WhatsApp dela e pelo
   Instagram oficial: se abrirem outro canal, atualize o aviso.
+
+## Pop-up de saída e lista de e-mails (desde 13/12/2026)
+- **O que é:** a história "Você é única", em três frases, e o pedido do e-mail para receber os
+  achadinhos novos antes de todo mundo. Não promete cupom nem desconto, porque a loja não tem.
+  HTML, CSS e script no `loja/index.html` (procure "Pop-up de saída").
+- **Quando aparece:** só depois de 8 s na página.
+  - No computador: o mouse sai pela parte de cima da janela.
+  - No celular (`hover: none`): depois de passar de 45% da página, uma rolada de 500 px para cima em
+    até 0,6 s.
+  - No máximo uma vez a cada 7 dias (`localStorage` `dalitha-saida`). Nunca com a sacolinha ou um
+    produto aberto, e nunca mais para quem enviou (`dalitha-email` = `ok`).
+  - Para testar rolagem por código, use `behavior: 'instant'`: a loja tem `scroll-behavior: smooth`,
+    que espalha a rolada no tempo e não dispara o gatilho; o dedo de verdade não passa por isso.
+- **Para onde vai:** `POST /api/contato` grava em `dalitha:emails`, com o e-mail como campo (repetir
+  não duplica). Tem campo escondido contra robô e trava de 50 mil e-mails. A lista nunca sai pela loja.
+- **No painel:** quadro "Lista de e-mails" no Resumo, com "Copiar e-mails" (separados por vírgula, para
+  colar no "Cco") e "Baixar CSV". "Tirar da lista" atende quem pedir para sair (LGPD).
+- A página `/atendimento/#privacidade` diz para que serve o e-mail e que dá para sair quando quiser.
+- Mande só novidade e achadinho: foi o que o pop-up prometeu.
 
 ## Publicar na Vercel
 **No ar desde 09/12/2026**, os dois publicam sozinhos a cada push na `main`:

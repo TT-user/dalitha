@@ -32,6 +32,7 @@ const redis = http.createServer((req, res) => {
     if (cmd === 'HSET') { for (let i = 0; i < a.length; i += 2) h[a[i]] = a[i + 1]; result = 1; }
     else if (cmd === 'HSETNX') { result = a[0] in h ? 0 : ((h[a[0]] = a[1]), 1); }
     else if (cmd === 'HGET') result = h[a[0]] ?? null;
+    else if (cmd === 'HLEN') result = Object.keys(h).length;
     else if (cmd === 'HGETALL') result = Object.entries(h).flat();
     else if (cmd === 'HDEL') result = a.filter((k) => delete h[k]).length;
     res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ result }));

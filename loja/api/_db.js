@@ -9,6 +9,7 @@ export const CHAVE_MOVS = 'dalitha:movimentos';     // entradas de mercadoria e 
 export const CHAVE_PRODUTOS = 'dalitha:produtos';   // produtos cadastrados no painel (sem custo)
 export const CHAVE_CUSTOS = 'dalitha:custos';       // custo de cadastro dos produtos novos: só o painel lê
 export const CHAVE_FOTOS = 'dalitha:fotos';         // foto de cada produto novo (data URL), servida por /api/foto
+export const CHAVE_EMAILS = 'dalitha:emails';       // lista de e-mails do pop-up da loja (campo = e-mail): só o painel lê
 
 export const configurado = () => Boolean(URL_ && TOKEN);
 
@@ -38,6 +39,7 @@ async function lerHash(chave) {
 export const listarVendas = () => lerHash(CHAVE_VENDAS);
 export const listarMovimentos = () => lerHash(CHAVE_MOVS);
 export const listarNovos = () => lerHash(CHAVE_PRODUTOS);
+export const listarEmails = () => lerHash(CHAVE_EMAILS);
 
 // Junta os produtos do código (P, lote de 07/12/2026) com os cadastrados no painel.
 // Os do painel começam com estoque 0: o que eles têm vem das entradas.

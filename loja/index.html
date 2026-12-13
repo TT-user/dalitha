@@ -236,6 +236,59 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}:focus-visible{
 <div class="sheet" id="sheet" hidden><div class="bg" data-close></div><div class="bx" role="dialog" aria-modal="true" aria-labelledby="shT"><button class="x" data-close aria-label="Fechar">×</button><div id="shc"></div></div></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
+<style>
+/* Pop-up de saída: "Você é única" + lista de e-mails (js no fim do script) */
+.saida{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.saida .bg{position:absolute;inset:0;background:rgba(91,11,55,.42)}
+.saida .bx{position:relative;isolation:isolate;width:min(440px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:30px 30px 0 0;padding:30px 24px 20px;text-align:center;animation:saidaEntra .28s ease-out;box-shadow:0 -10px 40px rgba(91,11,55,.18)}
+@keyframes saidaEntra{from{transform:translateY(48px);opacity:.2}}
+@media(min-width:700px){.saida{align-items:center}.saida .bx{border-radius:30px;padding:34px 34px 22px}}
+.saida .bx::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;border-radius:inherit;background:linear-gradient(180deg,var(--blush),#fff);z-index:-1}
+.saida .bx>div{position:relative}
+.saida .sp{position:absolute;color:var(--gold);font-style:normal;font-size:22px;line-height:1}
+.saida .simb{display:block;width:62px;height:68px;margin:0 auto 4px}
+.saida h2{font-size:clamp(34px,9vw,42px);outline:0}
+.saida .eme{color:var(--pink);font-weight:800;font-size:18px;margin-top:4px}
+.saida .hist{font-size:16px;margin:10px auto 0;max-width:30em}
+.saida p{text-wrap:balance}
+.saida .pede{font-size:16px;font-weight:800;margin-top:14px}
+.saida form{display:grid;gap:10px;margin-top:10px}
+.saida .srch{margin:0}
+.saida .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.saida .erro{color:var(--warn);font-size:14px;font-weight:700;min-height:0}
+.saida .miud{font-size:12.5px;color:var(--soft);line-height:1.45}.saida .miud a{color:var(--dila)}
+.saida .nao{border:0;background:none;color:var(--soft);font-weight:800;font-size:15px;min-height:44px;margin-top:2px;text-decoration:underline;text-underline-offset:3px}
+.saida .assina{display:inline-flex;align-items:center;gap:8px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;color:var(--dila);margin-top:14px}.saida .assina svg{width:26px;height:28px}
+</style>
+<div class="saida" id="saida" hidden><div class="bg" data-saida-fecha></div>
+  <div class="bx" role="dialog" aria-modal="true" aria-labelledby="saidaT" aria-describedby="saidaH">
+    <button class="x" type="button" data-saida-fecha aria-label="Fechar">×</button>
+    <i class="sp" style="top:22px;left:26px" aria-hidden="true">✦</i><i class="sp" style="top:64px;left:62px;font-size:14px" aria-hidden="true">✦</i><i class="sp" style="top:76px;right:72px;font-size:16px;color:var(--pink)" aria-hidden="true">✦</i>
+    <div id="saidaPasso">
+      <svg class="simb" viewBox="0 -18 100 108" aria-hidden="true" id="saidaSym"></svg>
+      <h2 id="saidaT" tabindex="-1">Você é única.</h2>
+      <p class="eme">E merece se sentir assim todos os dias.</p>
+      <p class="hist" id="saidaH">A Dalitha nasceu de três gerações de mulheres para te lembrar: se cuidar não é vaidade, é amor&#8209;próprio.</p>
+      <p class="pede">Quer receber os achadinhos novos antes de todo mundo?</p>
+      <form id="saidaForm" novalidate>
+        <label class="srch"><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail" required maxlength="200"></label>
+        <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="erro" id="saidaErro" role="alert"></p>
+        <button class="pill" type="submit">Quero receber</button>
+        <p class="miud">Só novidade e achadinho, sem enxurrada. Você sai da lista quando quiser. <a href="/atendimento/#privacidade">Privacidade</a></p>
+      </form>
+      <button class="nao" type="button" data-saida-fecha>Agora não</button>
+    </div>
+    <div id="saidaOk" hidden>
+      <svg class="simb" viewBox="0 -18 100 108" aria-hidden="true" id="saidaSym2"></svg>
+      <h2 id="saidaOkT" tabindex="-1">Prontinho!</h2>
+      <p class="hist">Os achadinhos novos e os kits vão chegar no seu e&#8209;mail antes de todo mundo.</p>
+      <p class="assina"><svg viewBox="0 -18 100 108" aria-hidden="true" id="saidaSym3"></svg>Com carinho, Dalitha</p>
+      <div style="margin-top:12px"><button class="pill" type="button" data-saida-fecha>Voltar para a loja</button></div>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script type="module">
 import {P,K,EMB,BASE_DATA} from './catalogo-dados.js';
@@ -400,6 +453,56 @@ window.addEventListener('resize', rails);
 const SYM = document.querySelector('.top .logo .sym').innerHTML;
 $('#storySym').innerHTML = SYM; $('#sigSym').innerHTML = SYM;
 montarRodape($('#rodape'));
+
+/* ===== Pop-up de saída: "Você é única" + lista de e-mails (POST /api/contato) =====
+   Computador: o mouse sai pela parte de cima da janela. Celular: depois de passar da metade da
+   loja, uma rolada rápida para cima. Só depois de 8 s na página, no máximo uma vez a cada 7 dias,
+   nunca com a sacolinha ou um produto aberto e nunca mais para quem já deixou o e-mail. */
+['#saidaSym','#saidaSym2','#saidaSym3'].forEach(s=>{ $(s).innerHTML = SYM; });
+const SAIDA_DIAS = 7;
+const lsLe = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+const lsGrava = (k,v) => { try { localStorage.setItem(k,v); } catch(e) {} };
+let saidaArmada = false, saidaVolta = null;
+setTimeout(()=>{ saidaArmada = true; }, 8000);
+const podeSaida = () => saidaArmada && lsLe('dalitha-email')!=='ok' && Date.now()-(+lsLe('dalitha-saida')||0) > SAIDA_DIAS*864e5 && $('#sheet').hidden && $('#saida').hidden;
+function abreSaida(){
+ if(!podeSaida()) return;
+ saidaArmada = false; lsGrava('dalitha-saida', String(Date.now()));
+ saidaVolta = document.activeElement; $('#saida').hidden = false; document.body.style.overflow = 'hidden';
+ $('#saidaT').focus({preventScroll:true}); // foco no título: no celular o teclado não abre sozinho
+}
+function fechaSaida(){ $('#saida').hidden = true; document.body.style.overflow = ''; if(saidaVolta && saidaVolta.focus) saidaVolta.focus({preventScroll:true}); }
+document.addEventListener('mouseout', e=>{ if(!e.relatedTarget && e.clientY <= 0) abreSaida(); });
+let fundoMax = 0, ultY = scrollY, subida = 0, subidaIni = 0;
+addEventListener('scroll', ()=>{
+ const y = scrollY, t = performance.now(), alt = document.documentElement.scrollHeight - innerHeight;
+ if(alt > 0) fundoMax = Math.max(fundoMax, y/alt);
+ if(y < ultY){ if(t - subidaIni > 600){ subidaIni = t; subida = 0; } subida += ultY - y; } else { subida = 0; subidaIni = t; }
+ ultY = y;
+ if(fundoMax > .45 && subida > 500 && matchMedia('(hover: none)').matches) abreSaida(); // 500 px para cima em até 0,6 s
+}, {passive:true});
+$('#saida').addEventListener('click', e=>{ if(e.target.closest('[data-saida-fecha]')) fechaSaida(); });
+$('#saida').addEventListener('keydown', e=>{
+ if(e.key==='Escape'){ fechaSaida(); return; }
+ if(e.key!=='Tab') return; // o Tab circula só dentro do pop-up
+ const vis = [...$('#saida').querySelectorAll('button,a,input:not(.hp)')].filter(el=>el.offsetParent!==null);
+ const ini = vis[0], fim = vis[vis.length-1];
+ if(e.shiftKey && document.activeElement===ini){ e.preventDefault(); fim.focus(); } else if(!e.shiftKey && document.activeElement===fim){ e.preventDefault(); ini.focus(); }
+});
+$('#saidaForm').addEventListener('submit', async e=>{
+ e.preventDefault();
+ const f = e.target, em = f.elements.email.value.trim(), btn = f.querySelector('[type=submit]'), erro = $('#saidaErro');
+ erro.textContent = '';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ erro.textContent = 'Confere o e-mail? Parece que faltou alguma coisa.'; f.elements.email.focus(); return; }
+ btn.disabled = true; btn.textContent = 'Enviando…';
+ try{
+  const r = await fetch('/api/contato', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({email: em, site: f.elements.site.value, origem: 'popup-saida'})});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.erro || 'Não deu para salvar agora. Tenta de novo?');
+  lsGrava('dalitha-email', 'ok');
+  $('#saidaPasso').hidden = true; $('#saidaOk').hidden = false; $('#saidaOkT').focus({preventScroll:true});
+ }catch(err){ erro.textContent = err.message; btn.disabled = false; btn.textContent = 'Quero receber'; }
+});
 renderCat(); rails();
 
 /* ===== Estoque ao vivo (GET /api/estoque, o mesmo banco do painel) ===== */
